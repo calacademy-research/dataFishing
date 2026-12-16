@@ -65,6 +65,14 @@ For more details, please see the MIT License.
 
 ## Change Log
 ##### [:rocket: Go to Contents Overview](#contents-overview)
+- **Unreleased**
+  - Eschmeyer's Catalog of Fishes is read through the ECoF Data API of the California Academy of Sciences (https://collections.calacademy.org/ecof/data/) in place of the catalog's search pages (`fishcatget.asp`). See [Eschmeyer's Catalog of Fishes (ECoF Data API)](#eschmeyers-catalog-of-fishes-ecof-data-api).
+  - `--eschmeyer` needs a key in `ECOF_API_KEY` (environment or `apikeys.env`). The key is checked with `GET /v1/me` before any database is queried; a missing or rejected key stops the run with the API's message.
+  - Names are sent 200 to a request (`POST /v1/names/match?include=records`), one request at a time, paced to the key's per-minute limit. `--max-concurrent` and `--rate-limit` do not apply to Eschmeyer. A daily or 30-day limit, or any other error from the API, stops the run with the API's message. There is no fallback to the web pages.
+  - The user agent is `dataFishing-ecof/<version> (ECoF Data API)` in place of a browser user agent.
+  - The output columns are unchanged. Values now come from the catalog record: `Accepted_Name` and `Accepted_Author_Year` are filled when the author is not in parentheses, `Type_Specimens` is filled for every type kind (it was empty for "Holotype (unique)" and others), and `Type_Locality`, `Subfamily` and `Habitat` are read from fields. `Raw_Text` is assembled from the record, as the API does not return the page text.
+  - The web form (`docs/`) no longer queries Eschmeyer's Catalog or uses a proxy for it. Selecting the card shows a notice that ECoF lookups need the Python version and a personal key.
+  - Tests: `tests/test_eschmeyer.py` (pytest), offline on a recorded response, and one live test that runs when `ECOF_API_KEY` is set.
 - **Version 1.6.1** (2025-01-30)
   - Added asynchronous processing with aiohttp for improved performance
   - Implemented comprehensive IUCN Red List data extraction
@@ -139,6 +147,9 @@ NCBI_API_KEY=your-ncbi-api-key-here
 
 # IUCN Configuration (Required for IUCN database)
 IUCN_API_KEY=your-iucn-api-token-here
+
+# ECoF Data API (Required for Eschmeyer's Catalog of Fishes)
+ECOF_API_KEY=your-ecof-api-key-here
 ```
 
 #### How to Obtain API Keys:
@@ -153,7 +164,20 @@ IUCN_API_KEY=your-iucn-api-token-here
 2. Academic use is usually free
 3. Commercial use requires subscription
 
-**Other databases (GBIF, WoRMS, BOLD, Eschmeyer) do not require API keys**
+**Eschmeyer's Catalog of Fishes:** see [Eschmeyer's Catalog of Fishes (ECoF Data API)](#eschmeyers-catalog-of-fishes-ecof-data-api).
+
+**Other databases (GBIF, WoRMS, BOLD) do not require API keys**
+
+#### Eschmeyer's Catalog of Fishes (ECoF Data API)
+
+`--eschmeyer` reads Eschmeyer's Catalog of Fishes through the ECoF Data API of the California Academy of Sciences, and only through it. Documentation: https://collections.calacademy.org/ecof/data/docs
+
+- **Key.** Fill in the form at https://collections.calacademy.org/ecof/data/ (name, email address, intended use). A code is emailed; entering it on the page that follows the form shows the key. Put it in `apikeys.env` as `ECOF_API_KEY=ecof_...` or in the environment variable `ECOF_API_KEY`. The key is sent in the `X-API-Key` header; the API does not accept a key in the URL. Keys last one year and are renewed with a code sent by email. `ECOF_API_URL` points dataFishing at another instance of the API.
+- **Limits.** Researcher access, issued when the email address is confirmed: 60 requests a minute, 5,000 a day, 5,000 catalog records in any 30 days. Project access, reviewed by Academy staff: 120 requests a minute, 20,000 a day, 100,000 records. A record is one catalog name or reference, and it counts once a day however often it is returned. `GET /v1/me` shows the key's limits and use and is not counted.
+- **Use by dataFishing.** Each species name returns its catalog entry and the entries of its synonyms, as the catalog's species search lists them. In the API's own figures, 5,200 species return about 12,600 records, about 2.4 a name; names with many synonyms return more (*Salmo trutta* returns 55). A name that matches nothing counts as one record. 200 names make one request, so the request limits are not reached; the 30-day record limit is. Researcher access covers lists of up to about 2,000 species in 30 days. A larger list, or the same list run again every month, needs Project access.
+- **Errors.** A missing or rejected key stops the run before any database is queried. A limit reached, or any other error from the API, stops the run with the API's message.
+- **Fields.** The output columns are the same as before. The API does not return the catalog page text, so `Raw_Text` is assembled from the record's fields in the order the page prints them (the status history is left out). `Habitat` lists the habitats recorded for the name in the order freshwater, brackish, marine.
+- **Web form.** The web form does not query the catalog: a key cannot be kept private in a public web page, and the API does not answer cross-origin requests from a browser. Use the Python version.
 
 ### Usage
 ##### [:rocket: Go to Contents Overview](#contents-overview)
@@ -177,7 +201,7 @@ dataFishing --input SPECIES_FILE --output RESULTS_DIR [OPTIONS]
 - `--bold`: Query BOLD Systems
 - `--gbif`: Query GBIF
 - `--worms`: Query WoRMS
-- `--eschmeyer`: Query Eschmeyer's Catalog
+- `--eschmeyer`: Query Eschmeyer's Catalog (requires an ECoF Data API key)
 
 #### 🧬 NCBI GenBank Arguments
 - `--email, -e EMAIL`: Email address for NCBI access *(required for NCBI)*
@@ -285,7 +309,7 @@ Control Region
 | **BOLD Systems** | DNA barcodes, specimen records, taxonomy | None |
 | **GBIF** | Occurrence records, taxonomy, synonyms | None |
 | **WoRMS** | Marine taxonomy, habitat preferences | None |
-| **Eschmeyer's Catalog** | Fish taxonomy, nomenclature, synonyms | None |
+| **Eschmeyer's Catalog** | Fish taxonomy, nomenclature, synonyms | ECoF Data API key |
 
 ### Outputs Files
 ##### [:rocket: Go to Contents Overview](#contents-overview)
