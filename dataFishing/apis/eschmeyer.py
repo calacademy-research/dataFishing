@@ -1,343 +1,237 @@
+"""Eschmeyer's Catalog of Fishes (ECoF), read through the ECoF Data API.
+
+Each species name is looked up with POST /v1/names/match?include=records, 200
+names to a request. For each name the API returns the full record of every
+catalog entry described as that name or whose current name it is: the entries
+the catalog's species search lists. The row returned for the name is built
+from those records with the same columns as before (see FIELDS):
+
+- the entry whose current status is "Valid as" is used, or the first entry when
+  none is (as before);
+- Synonyms_Count is the number of entries whose current status is "Synonym of",
+  or, when no entry is valid, the number of entries less one (as before);
+- Habitat is built from the record's three habitat flags, in the order
+  freshwater, brackish, marine;
+- Type_Specimens is the primary type's specimens whatever the type kind
+  (Holotype (unique), Paralectotypes and others included);
+- Raw_Text is assembled from the record's fields in the order the catalog page
+  prints them. The API does not return the page text, so it is not identical
+  to it, and the status history is left out.
+
+The key is read from ECOF_API_KEY (environment or apikeys.env); see
+ecof_api.py.
+"""
+
 import asyncio
 import logging
-import time
-import aiohttp
-import pandas as pd
 import os
 import re
-from bs4 import BeautifulSoup
+import time
+from typing import Dict, List, Optional
 
-def parse_result_text(text: str) -> dict:
-    """Analisa o texto bruto de um resultado do ECoF e extrai informações detalhadas."""
-    
-    # Limpa o texto removendo quebras de linha extras e espaços
-    text = " ".join(text.split())
-    
-    data = {
-        'Original_Epithet': '-',
-        'Original_Genus': '-',
-        'Original_Author_Year': '-',
-        'Status': '-',
-        'Accepted_Name': '-',
-        'Accepted_Author_Year': '-',
-        'Family': '-',
-        'Subfamily': '-',
-        'Type_Locality': '-',
-        'Type_Specimens': '-',
-        'Habitat': '-',
-        'Raw_Text': text
+import pandas as pd
+
+from ..utils import load_api_keys
+from .ecof_api import EcofApiError, EcofClient
+
+FIELDS = [
+    'Species_Name', 'Original_Epithet', 'Original_Genus', 'Original_Author_Year',
+    'Status', 'Accepted_Name', 'Accepted_Author_Year', 'Family', 'Subfamily',
+    'Type_Locality', 'Type_Specimens', 'Habitat', 'Synonyms_Count', 'Raw_Text',
+]
+
+COLUMN_ORDER = [
+    'Species_Name', 'Status', 'Accepted_Name', 'Accepted_Author_Year',
+    'Original_Genus', 'Original_Epithet', 'Original_Author_Year',
+    'Family', 'Subfamily', 'Habitat', 'Type_Locality', 'Type_Specimens',
+    'Synonyms_Count', 'Raw_Text',
+]
+
+RAW_TEXT_LENGTH = 200
+
+
+def _plain(text: Optional[str]) -> str:
+    """Catalog text without the *italics* marks and with single spaces."""
+    return " ".join((text or "").replace("*", "").split())
+
+
+def _no_period(text: Optional[str]) -> str:
+    text = _plain(text)
+    return text[:-1] if text.endswith(".") else text
+
+
+def _status(record: dict) -> str:
+    """Valid, Synonym or Uncertain, read from the "Current status:" line as before."""
+    line = _plain(record.get("current_status_text"))
+    if not line:
+        return "-"
+    if "Synonym of" in line:
+        return "Synonym"
+    if "Valid as" in line:
+        return "Valid"
+    return "Uncertain"
+
+
+def _habitat(record: dict) -> str:
+    flags = record.get("habitat") or {}
+    words = [w for w in ("freshwater", "brackish", "marine") if flags.get(w)]
+    return ", ".join(words) if words else "-"
+
+
+def _raw_text(record: dict, habitat: str) -> str:
+    desc = record.get("original_description") or {}
+    primary = record.get("primary_type") or {}
+    parts = [f"{record.get('epithet') or ''}, {record.get('described_in') or ''} "
+             f"{record.get('author') or ''} {record.get('year') or ''}"
+             + (f":{desc['pages']}" if desc.get("pages") else "")
+             + (f" [ref. {record['reference_id']}]" if record.get("reference_id") else "")]
+    if record.get("type_locality"):
+        parts.append(_no_period(record["type_locality"]) + ".")
+    if primary.get("specimens"):
+        kind = f"{primary['kind']}: " if primary.get("kind") else ""
+        parts.append(f"{kind}{_no_period(primary['specimens'])}.")
+    if record.get("current_status_text"):
+        parts.append(f"Current status: {_plain(record['current_status_text'])}")
+    if record.get("family"):
+        parts.append(record["family"] + (f": {record['subfamily']}" if record.get("subfamily") else "") + ".")
+    if habitat != "-":
+        parts.append(f"Habitat: {habitat}.")
+    text = _plain(" ".join(parts))
+    return text[:RAW_TEXT_LENGTH] + "..." if len(text) > RAW_TEXT_LENGTH else text
+
+
+def record_fields(record: dict) -> Dict[str, str]:
+    """The columns of one catalog entry, as the old page parser named them."""
+    status = _status(record)
+    genus = re.match(r"^(\S+(?:\s*\([^)]*\))?)", record.get("described_in") or "")
+    author_year = " ".join(x for x in (record.get("author"), record.get("year")) if x)
+    habitat = _habitat(record)
+    accepted = status in ("Valid", "Synonym")
+    return {
+        'Original_Epithet': record.get("epithet") or "-",
+        'Original_Genus': genus.group(1) if genus else "-",
+        'Original_Author_Year': author_year or "-",
+        'Status': status,
+        'Accepted_Name': (record.get("current_name") or "-") if accepted else "-",
+        'Accepted_Author_Year': (record.get("current_author") or "-") if accepted else "-",
+        'Family': record.get("family") or "-",
+        'Subfamily': record.get("subfamily") or "-",
+        'Type_Locality': _no_period(record.get("type_locality")) or "-",
+        'Type_Specimens': _no_period((record.get("primary_type") or {}).get("specimens")) or "-",
+        'Habitat': habitat,
+        'Raw_Text': _raw_text(record, habitat),
     }
 
-    # --- 1. Extração do Nome Original, Gênero, Autor e Ano ---
-    match_original = re.match(r"^([^,]+),\s+([A-Z][a-z]+(?:\s*\(.+?\))?)\s+(.*?)\s+(\d{4}):\d+", text)
-    
-    if match_original:
-        data['Original_Epithet'] = match_original.group(1).strip()
-        data['Original_Genus'] = match_original.group(2).strip()
-        data['Original_Author_Year'] = f"{match_original.group(3).strip()} {match_original.group(4).strip()}"
 
-    # --- 2. Extração do Status Atual e Nome Válido ---
-    match_status = re.search(r"Current status:\s*(.*?)\.", text)
-    if match_status:
-        status_full = match_status.group(1).strip()
-        
-        if "Synonym of" in status_full:
-            data['Status'] = 'Synonym'
-            match_accepted = re.search(r"Synonym of\s+([A-Z][a-z]+\s+[a-z]+)\s+(\(.*?\d{4}\))", status_full)
-            if match_accepted:
-                data['Accepted_Name'] = match_accepted.group(1).strip()
-                data['Accepted_Author_Year'] = match_accepted.group(2).strip()
-        
-        elif "Valid as" in status_full:
-            data['Status'] = 'Valid'
-            match_valid = re.search(r"Valid as\s+([A-Z][a-z]+\s+[a-z]+)\s+(\(.*?\d{4}\))", status_full)
-            if match_valid:
-                data['Accepted_Name'] = match_valid.group(1).strip()
-                data['Accepted_Author_Year'] = match_valid.group(2).strip()
-        else:
-            data['Status'] = 'Uncertain'
+def empty_row(species_name: str) -> Dict[str, str]:
+    row = {field: '-' for field in FIELDS}
+    row['Species_Name'] = species_name
+    row['Synonyms_Count'] = '0'
+    return row
 
-    # --- 3. Extração da Família e Subfamília ---
-    match_family = re.search(r"([A-Z][a-z]+idae)(?::\s*([A-Z][a-z]+inae))?\.", text)
-    if match_family:
-        data['Family'] = match_family.group(1)
-        if match_family.group(2):
-            data['Subfamily'] = match_family.group(2)
 
-    # --- 4. Extração do Habitat ---
-    match_habitat = re.search(r"Habitat:\s*(.*?)\.", text)
-    if match_habitat:
-        data['Habitat'] = match_habitat.group(1).strip()
+def species_row(species_name: str, records: List[dict]) -> Dict[str, str]:
+    """One output row for a species name from the records the API returned for it."""
+    row = empty_row(species_name)
+    if not records:
+        return row
+    entries = [record_fields(r) for r in records]
+    valid_entry = None
+    synonyms_count = 0
+    for entry in entries:
+        if entry['Status'] == 'Valid':
+            valid_entry = entry
+        elif entry['Status'] == 'Synonym':
+            synonyms_count += 1
+    if valid_entry is None:
+        valid_entry = entries[0]
+        synonyms_count = len(entries) - 1
+    row.update(valid_entry)
+    row['Synonyms_Count'] = str(synonyms_count)
+    return row
 
-    # --- 5. Extração da Localidade-Tipo ---
-    temp_text = re.sub(r"^.*?ref\. \d+\]", "", text)
-    match_locality = re.search(r"\]?\s*(.*?)\.\s*(Syntypes:|Holotype:|Lectotype:|Neotype:|Type catalog:|Based on)", temp_text)
-    if match_locality:
-        locality = match_locality.group(1).strip()
-        if locality and not locality.startswith('•') and '[' not in locality:
-             data['Type_Locality'] = locality
 
-    # --- 6. Extração dos Espécimes-Tipo ---
-    match_types = re.search(r"(Syntypes:|Holotype:|Lectotype:|Neotype:)\s*(.*?)\.", text)
-    if match_types:
-        data['Type_Specimens'] = match_types.group(2).strip()
+def _log(log_file: Optional[str], level: str, message: str) -> None:
+    getattr(logging, level.lower())(message)
+    if log_file:
+        with open(log_file, 'a+', encoding='utf-8') as f:
+            f.write(f"{time.strftime('%Y/%m/%d - %H:%M:%S')} - {level} - {message}\n")
 
-    return data
+
+def make_client(**kwargs) -> EcofClient:
+    """A client with the key from ECOF_API_KEY (environment or apikeys.env)."""
+    load_api_keys(verbose=False)
+    return EcofClient(max_retries=kwargs.get('max_retries', 3),
+                      retry_delay=kwargs.get('retry_delay', 5))
+
+
+def lookup_rows(species_list: List[str], client: EcofClient, verbose: bool = True,
+                log_file: Optional[str] = None) -> List[Dict[str, str]]:
+    """Rows for species_list, in its order. Raises EcofApiError on any refusal."""
+    names = [s.strip() for s in species_list]
+    query = sorted({n for n in names if len(n.split()) >= 2})
+    results = client.match_records(query) if query else {}
+    rows = []
+    for name in names:
+        if name not in results:
+            _log(log_file, 'WARNING',
+                 f"🐟 Eschmeyer - {name} Invalid species name format (must contain genus and species)")
+            rows.append(empty_row(name))
+            continue
+        records = results[name].get("records") or []
+        row = species_row(name, records)
+        if not records:
+            _log(log_file, 'WARNING', f"🐟 Eschmeyer - {name} No results found")
+        elif verbose:
+            _log(log_file, 'INFO',
+                 f"🐟 Eschmeyer - {name} Found: Status: {row['Status']}, Family: {row['Family']}, "
+                 f"Synonyms: {row['Synonyms_Count']}")
+        rows.append(row)
+    return rows
+
 
 async def eschmeyer_taxonomy(**kwargs):
+    """One species name. Returns [species_name, 'field;field;...'] as before.
+
+    Fields that contain ';' are returned as they are; get_eschmeyer_data_batch
+    does not go through this string.
+    """
     species_name = kwargs.get('species_name', 'Alepes kleinii')
-    time_delay = kwargs.get('time_delay', 1)
-    verbose = kwargs.get('verbose', True)
-    log_to_file = kwargs.get('log_to_file', True)
-    max_retries = kwargs.get('max_retries', 3)
-    retry_delay = kwargs.get('retry_delay', 2)
     output_folder = kwargs.get('output_folder', ".")
-    
-    # Estrutura de dados padrão
-    data_dict = {
-        'Species_Name': species_name,
-        'Original_Epithet': '-',
-        'Original_Genus': '-',
-        'Original_Author_Year': '-',
-        'Status': '-',
-        'Accepted_Name': '-',
-        'Accepted_Author_Year': '-',
-        'Family': '-',
-        'Subfamily': '-',
-        'Type_Locality': '-',
-        'Type_Specimens': '-',
-        'Habitat': '-',
-        'Synonyms_Count': '0',
-        'Raw_Text': '-'
-    }
-    
-    error_messages = {
-        404: f"Species '{species_name}' not found in Eschmeyer's Catalog",
-        500: "Internal Server Error",
-        503: "Service Unavailable",
-        504: "Gateway Timeout",
-        400: "Bad Request",
-        401: "Unauthorized",
-        403: "Forbidden",
-        405: "Method Not Allowed",
-        502: "Bad Gateway"
-    }
-    
-    log_file = os.path.join(output_folder, 'EschmeyerLog.txt')
-    
-    eschmeyer_result = [species_name]
-    if time_delay > 0:
-        await asyncio.sleep(time_delay)
-    if verbose:
-        logging.info(f"🐟 Eschmeyer - {species_name} Getting taxonomy from Eschmeyer's Catalog of Fishes...")
-    
-    # Construir parâmetros da URL
-    base_url = "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp"
-    
-    parts = species_name.split(" ", 1)
-    if len(parts) < 2:
-        if verbose:
-            logging.warning(f"🐟 Eschmeyer - {species_name} Invalid species name format (must contain genus and species)")
-        if log_to_file:
-            with open(log_file, 'a+', encoding='utf-8') as f:
-                f.write(f"{time.strftime('%Y/%m/%d - %H:%M:%S')} - WARNING - 🐟 Eschmeyer - {species_name} Invalid species name format\n")
-        eschmeyer_result.append(';'.join(data_dict.values()))
-        return eschmeyer_result
-    
-    params = {
-        'tbl': 'species',
-        'genus': parts[0],
-        'species': parts[1]
-    }
-    
-    headers = {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
-    }
-    
-    for attempt in range(max_retries):
-        try:
-            async with aiohttp.ClientSession(
-                timeout=aiohttp.ClientTimeout(total=30)
-            ) as session:
-                async with session.get(base_url, params=params, headers=headers) as response:
-                    if response.status == 200:
-                        html_content = await response.text()
-                        soup = BeautifulSoup(html_content, 'html.parser')
-                        results_p = soup.find_all('p', class_='result')
-                        
-                        if results_p:
-                            all_results = []
-                            valid_entry = None
-                            synonyms_count = 0
-                            
-                            # Processar todos os resultados
-                            for p in results_p:
-                                text_content = p.get_text()
-                                parsed_data = parse_result_text(text_content)
-                                all_results.append(parsed_data)
-                                
-                                # Identificar entrada válida
-                                if parsed_data['Status'] == 'Valid':
-                                    valid_entry = parsed_data
-                                elif parsed_data['Status'] == 'Synonym':
-                                    synonyms_count += 1
-                            
-                            # Se não encontrou entrada válida, usar a primeira
-                            if not valid_entry and all_results:
-                                valid_entry = all_results[0]
-                                synonyms_count = len(all_results) - 1
-                            
-                            if valid_entry:
-                                data_dict['Original_Epithet'] = str(valid_entry.get('Original_Epithet', '-'))
-                                data_dict['Original_Genus'] = str(valid_entry.get('Original_Genus', '-'))
-                                data_dict['Original_Author_Year'] = str(valid_entry.get('Original_Author_Year', '-'))
-                                data_dict['Status'] = str(valid_entry.get('Status', '-'))
-                                data_dict['Accepted_Name'] = str(valid_entry.get('Accepted_Name', '-'))
-                                data_dict['Accepted_Author_Year'] = str(valid_entry.get('Accepted_Author_Year', '-'))
-                                data_dict['Family'] = str(valid_entry.get('Family', '-'))
-                                data_dict['Subfamily'] = str(valid_entry.get('Subfamily', '-'))
-                                data_dict['Type_Locality'] = str(valid_entry.get('Type_Locality', '-'))
-                                data_dict['Type_Specimens'] = str(valid_entry.get('Type_Specimens', '-'))
-                                data_dict['Habitat'] = str(valid_entry.get('Habitat', '-'))
-                                data_dict['Synonyms_Count'] = str(synonyms_count)
-                                data_dict['Raw_Text'] = str(valid_entry.get('Raw_Text', '-')[:200] + '...' if len(str(valid_entry.get('Raw_Text', ''))) > 200 else valid_entry.get('Raw_Text', '-'))
-                                
-                                taxonomy_info = f"Status: {data_dict['Status']}, Family: {data_dict['Family']}, Synonyms: {data_dict['Synonyms_Count']}"
-                                
-                                if verbose:
-                                    logging.info(f"🐟 Eschmeyer - {species_name} Found in Eschmeyer's Catalog: {taxonomy_info}")
-                                if log_to_file:
-                                    log_message = f"🐟 Eschmeyer - {species_name} Found: {taxonomy_info}"
-                                    with open(log_file, 'a+', encoding='utf-8') as f:
-                                        f.write(f"{time.strftime('%Y/%m/%d - %H:%M:%S')} - INFO - {log_message}\n")
-                                break
-                        else:
-                            if verbose:
-                                logging.warning(f"🐟 Eschmeyer - {species_name} No results found in Eschmeyer's Catalog")
-                            if log_to_file:
-                                with open(log_file, 'a+', encoding='utf-8') as f:
-                                    f.write(f"{time.strftime('%Y/%m/%d - %H:%M:%S')} - WARNING - 🐟 Eschmeyer - {species_name} No results found\n")
-                            break
-                    else:
-                        error_msg = error_messages.get(response.status, 'Unknown Error')
-                        if attempt < max_retries - 1:
-                            if verbose:
-                                logging.warning(f"🐟 Eschmeyer - {species_name} Error {response.status} - {error_msg}. Retrying in {retry_delay} seconds... (Attempt {attempt + 1}/{max_retries})")
-                            await asyncio.sleep(retry_delay)
-                        else:
-                            if verbose:
-                                logging.error(f"🐟 Eschmeyer - {species_name} Error {response.status} - {error_msg}. Max retries exceeded")
-                            if log_to_file:
-                                with open(log_file, 'a+', encoding='utf-8') as f:
-                                    f.write(f"{time.strftime('%Y/%m/%d - %H:%M:%S')} - ERROR - 🐟 Eschmeyer - {species_name} Error {response.status} - {error_msg}\n")
-        except asyncio.TimeoutError:
-            if attempt < max_retries - 1:
-                if verbose:
-                    logging.warning(f"🐟 Eschmeyer - {species_name} Request timeout. Retrying in {retry_delay} seconds... (Attempt {attempt + 1}/{max_retries})")
-                await asyncio.sleep(retry_delay)
-            else:
-                if verbose:
-                    logging.error(f"🐟 Eschmeyer - {species_name} Request timeout. Max retries exceeded")
-                if log_to_file:
-                    with open(log_file, 'a+', encoding='utf-8') as f:
-                        f.write(f"{time.strftime('%Y/%m/%d - %H:%M:%S')} - ERROR - 🐟 Eschmeyer - {species_name} Request timeout\n")
-        except Exception as e:
-            if attempt < max_retries - 1:
-                if verbose:
-                    logging.warning(f"🐟 Eschmeyer - {species_name} Connection error: {e}. Retrying in {retry_delay} seconds... (Attempt {attempt + 1}/{max_retries})")
-                await asyncio.sleep(retry_delay)
-            else:
-                if verbose:
-                    logging.error(f"🐟 Eschmeyer - {species_name} Connection error: {e}. Max retries exceeded")
-                if log_to_file:
-                    with open(log_file, 'a+', encoding='utf-8') as f:
-                        f.write(f"{time.strftime('%Y/%m/%d - %H:%M:%S')} - ERROR - 🐟 Eschmeyer - {species_name} Connection error: {e}\n")
-    
-    eschmeyer_result.append(';'.join(data_dict.values()))
-    return eschmeyer_result
+    log_file = os.path.join(output_folder, 'EschmeyerLog.txt') if kwargs.get('log_to_file', True) else None
+    client = kwargs.get('client') or make_client(**kwargs)
+    loop = asyncio.get_event_loop()
+    rows = await loop.run_in_executor(
+        None, lambda: lookup_rows([species_name], client, kwargs.get('verbose', True), log_file))
+    return [species_name, ';'.join(rows[0][f] for f in FIELDS)]
+
 
 async def get_eschmeyer_data_batch(species_list, **kwargs):
+    """A DataFrame with one row per name, columns COLUMN_ORDER.
+
+    Requests are sequential, 200 names each, paced to the key's per-minute
+    limit. max_concurrent and time_delay are accepted and not used. Any error
+    from the API raises EcofApiError with the API's message.
+    """
     verbose = kwargs.get('verbose', True)
-    time_delay = kwargs.get('time_delay', 1)
-    max_concurrent = kwargs.get('max_concurrent', 5)
-    log_to_file = kwargs.get('log_to_file', True)
-    max_retries = kwargs.get('max_retries', 10)
-    retry_delay = kwargs.get('retry_delay', 5)
     output_folder = kwargs.get('output_folder', ".")
-    
+    log_file = os.path.join(output_folder, 'EschmeyerLog.txt') if kwargs.get('log_to_file', True) else None
+    client = kwargs.get('client') or make_client(**kwargs)
+
     if verbose:
-        logging.info(f"🐟 Eschmeyer - Starting taxonomy lookup for {len(species_list)} species...")
+        logging.info(f"🐟 Eschmeyer - Starting taxonomy lookup for {len(species_list)} species "
+                     f"through the ECoF Data API...")
+    loop = asyncio.get_event_loop()
+    try:
+        taxonomy_data = await loop.run_in_executor(
+            None, lambda: lookup_rows(list(species_list), client, verbose, log_file))
+    except EcofApiError as e:
+        _log(log_file, 'ERROR', f"🐟 Eschmeyer - {e}")
+        raise
 
-    semaphore = asyncio.Semaphore(max_concurrent)
-    
-    async def get_taxonomy_with_semaphore(species_name):
-        async with semaphore:
-            return await eschmeyer_taxonomy(
-                species_name=species_name,
-                time_delay=time_delay,
-                verbose=verbose,
-                log_to_file=log_to_file,
-                max_retries=max_retries,
-                retry_delay=retry_delay,
-                output_folder=output_folder
-            )
-
-    tasks = [get_taxonomy_with_semaphore(species) for species in species_list]
-    results = await asyncio.gather(*tasks, return_exceptions=True)
-    taxonomy_data = []
-    
-    for i, result in enumerate(results):
-        if isinstance(result, Exception):
-            if verbose:
-                logging.error(f"Eschmeyer - Error processing species '{species_list[i]}': {result}")
-            taxonomy_data.append({
-                'Species_Name': species_list[i],
-                'Original_Epithet': '-',
-                'Original_Genus': '-',
-                'Original_Author_Year': '-',
-                'Status': '-',
-                'Accepted_Name': '-',
-                'Accepted_Author_Year': '-',
-                'Family': '-',
-                'Subfamily': '-',
-                'Type_Locality': '-',
-                'Type_Specimens': '-',
-                'Habitat': '-',
-                'Synonyms_Count': '0',
-                'Raw_Text': '-'
-            })
-        else:
-            if len(result) > 1:
-                data_parts = result[1].split(';')
-                
-                record_dict = {
-                    'Species_Name': data_parts[0] if len(data_parts) > 0 else species_list[i],
-                    'Original_Epithet': data_parts[1] if len(data_parts) > 1 else '-',
-                    'Original_Genus': data_parts[2] if len(data_parts) > 2 else '-',
-                    'Original_Author_Year': data_parts[3] if len(data_parts) > 3 else '-',
-                    'Status': data_parts[4] if len(data_parts) > 4 else '-',
-                    'Accepted_Name': data_parts[5] if len(data_parts) > 5 else '-',
-                    'Accepted_Author_Year': data_parts[6] if len(data_parts) > 6 else '-',
-                    'Family': data_parts[7] if len(data_parts) > 7 else '-',
-                    'Subfamily': data_parts[8] if len(data_parts) > 8 else '-',
-                    'Type_Locality': data_parts[9] if len(data_parts) > 9 else '-',
-                    'Type_Specimens': data_parts[10] if len(data_parts) > 10 else '-',
-                    'Habitat': data_parts[11] if len(data_parts) > 11 else '-',
-                    'Synonyms_Count': data_parts[12] if len(data_parts) > 12 else '0',
-                    'Raw_Text': data_parts[13] if len(data_parts) > 13 else '-'
-                }
-                taxonomy_data.append(record_dict)
-    
-    column_order = [
-        'Species_Name', 'Status', 'Accepted_Name', 'Accepted_Author_Year',
-        'Original_Genus', 'Original_Epithet', 'Original_Author_Year',
-        'Family', 'Subfamily', 'Habitat', 'Type_Locality', 'Type_Specimens',
-        'Synonyms_Count', 'Raw_Text'
-    ]
-    
-    df_taxonomy = pd.DataFrame(taxonomy_data)
+    df_taxonomy = pd.DataFrame(taxonomy_data, columns=FIELDS)
     if not df_taxonomy.empty:
-        df_taxonomy = df_taxonomy.reindex(columns=column_order)
+        df_taxonomy = df_taxonomy.reindex(columns=COLUMN_ORDER)
         df_taxonomy['sort_key'] = df_taxonomy.apply(
             lambda row: (
                 0 if row['Family'] != '-' else 1,
@@ -352,10 +246,11 @@ async def get_eschmeyer_data_batch(species_list, **kwargs):
 
     if verbose:
         successful_records = len(df_taxonomy[df_taxonomy['Status'] != '-'])
-        total_species = len(species_list)
         total_synonyms = df_taxonomy['Synonyms_Count'].apply(lambda x: int(x) if x.isdigit() else 0).sum()
-        logging.info(f"🐟 Eschmeyer - Taxonomy lookup completed: {successful_records}/{total_species} species found")
+        logging.info(f"🐟 Eschmeyer - Taxonomy lookup completed: {successful_records}/{len(species_list)} species found")
         if total_synonyms > 0:
             logging.info(f"🐟 Eschmeyer - Total synonyms found: {total_synonyms}")
-    
+        logging.info(f"🐟 Eschmeyer - ECoF Data API: {client.requests} requests, "
+                     f"{client.records} records counted against the key")
+
     return df_taxonomy

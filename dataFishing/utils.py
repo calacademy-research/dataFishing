@@ -24,6 +24,7 @@ def load_api_keys(**kwargs):
         'ncbi_email': os.getenv('NCBI_EMAIL'),
         'ncbi_api_key': os.getenv('NCBI_API_KEY'),
         'iucn_api_key': os.getenv('IUCN_API_KEY'),
+        'ecof_api_key': os.getenv('ECOF_API_KEY'),
         #'gbif_api_key': os.getenv('GBIF_API_KEY'),
         #'bold_api_key': os.getenv('BOLD_API_KEY')
     }

@@ -9,7 +9,8 @@ from .apis.worms import get_worms_data_batch
 from .apis.gbif import get_gbif_data_batch
 from .apis.bold import get_bold_data_batch
 from .apis.genbank import get_ncbi_data_batch
-from .apis.eschmeyer import get_eschmeyer_data_batch
+from .apis.eschmeyer import get_eschmeyer_data_batch, make_client as make_ecof_client
+from .apis.ecof_api import EcofApiError
 from .apis.iucn import get_iucn_data_batch
 from .core import save_biodiversity_results
 from . import __version__, __github__, __author__, __license__, __tool__
@@ -243,8 +244,9 @@ Retrieves:
     api_group.add_argument(
         '--eschmeyer',
         action='store_true',
-        help="""Query Eschmeyer's Catalog of Fishes.
-        
+        help="""Query Eschmeyer's Catalog of Fishes through the ECoF Data API.
+Needs a key in ECOF_API_KEY (environment or apikeys.env).
+
 Retrieves:
   • Fish taxonomy and nomenclature
   • Valid/synonym status
@@ -500,7 +502,20 @@ Default delays:
     print(f"{TerminalColors.OKGREEN}✅ Found {len(species_list)} species to process{TerminalColors.ENDC}\n")
     
     api_results = {}
-    
+
+    # Eschmeyer's Catalog needs an ECoF Data API key: check it before any database is queried.
+    ecof_client = None
+    if species_list and (args.all or args.eschmeyer):
+        try:
+            ecof_client = make_ecof_client(max_retries=3, retry_delay=5)
+            ecof_me = ecof_client.me()
+        except EcofApiError as e:
+            print(f"{TerminalColors.FAIL}❌ Error: {e}{TerminalColors.ENDC}")
+            return 1
+        if args.verbose:
+            logging.info(f"🐟 ECoF Data API key: {ecof_me['tier']} access, "
+                         f"{ecof_me['last_30_days']['records_remaining']} records left in 30 days")
+
     # Process each database
     try:
         # WoRMS
@@ -632,12 +647,9 @@ Default delays:
             df_eschmeyer = asyncio.run(get_eschmeyer_data_batch(
                 species_list=species_list,
                 verbose=args.verbose,
-                time_delay=args.rate_limit or 1,
-                max_concurrent=args.max_concurrent or 10,
                 log_to_file=args.log_file,
-                max_retries=10,
-                retry_delay=5,
-                output_folder=args.output
+                output_folder=args.output,
+                client=ecof_client
             ))
             
             if benchmark_timer:

@@ -1,0 +1,1841 @@
+{
+ "data_version": "2026-12-15T01:00:54",
+ "catalog_edition": "2026-12-15",
+ "catalog_edition_text": "15 Dec. 2026",
+ "citation": "Fricke, R., Eschmeyer, W. N. & Van der Laan, R. (eds). Eschmeyer's Catalog of Fishes: Genera, Species, References. California Academy of Sciences, San Francisco.",
+ "results": [
+  {
+   "input": "Alepes kleinii",
+   "matches": [
+    {
+     "id": 48369,
+     "name": "Scomber kleinii",
+     "epithet": "kleinii",
+     "described_in": "Scomber",
+     "infrasubspecific_rank": null,
+     "author": "Bloch [M. E.]",
+     "year": "1793",
+     "available": true,
+     "status": "Valid",
+     "status_detail": null,
+     "is_valid": true,
+     "current_name": "Alepes kleinii",
+     "current_author": "(Bloch 1793)",
+     "current_status_text": "Valid as *Alepes kleinii* (Bloch 1793).",
+     "family": "Carangidae",
+     "subfamily": "Caranginae",
+     "habitat": {
+      "marine": true,
+      "brackish": false,
+      "freshwater": false
+     },
+     "reference_id": 4868,
+     "kind": "species"
+    }
+   ],
+   "records": [
+    {
+     "id": 48369,
+     "name": "Scomber kleinii",
+     "epithet": "kleinii",
+     "described_in": "Scomber",
+     "infrasubspecific_rank": null,
+     "author": "Bloch [M. E.]",
+     "year": "1793",
+     "available": true,
+     "status": "Valid",
+     "status_detail": null,
+     "is_valid": true,
+     "current_name": "Alepes kleinii",
+     "current_author": "(Bloch 1793)",
+     "current_status_text": "Valid as *Alepes kleinii* (Bloch 1793).",
+     "family": "Carangidae",
+     "subfamily": "Caranginae",
+     "habitat": {
+      "marine": true,
+      "brackish": false,
+      "freshwater": false
+     },
+     "reference_id": 4868,
+     "qualification": null,
+     "original_description": {
+      "reference_id": 4868,
+      "journal": "Naturgeschichte der ausländischen Fische",
+      "volume": "v. 7",
+      "pages": "86",
+      "illustrations": "Pl. 347 (fig. 2)"
+     },
+     "current_genus": "Alepes",
+     "current_species": "kleinii",
+     "status_history": "▌Valid as \"*Caranx*\" *kleinii* (Bloch 1793) -- (Gunn 1990:37 [ref. 20141]).  ▌Valid as *Caranx kleinii* (Bloch 1793) -- (Hutchins 2001:33 [ref. 25847], Hoese & Gates 2006:1155 [ref. 28997], Larson et al. 2013:121 [ref. 32988]).  ▌Valid as *Alepes kleinii* (Bloch 1793) -- (Randall 1995:174 [ref. 22896], Randall et al. 1997:162 [ref. 25919], Smith-Vaniz 1999:2688 [ref. 24833], Nakabo 2000:800 [ref. 25086], Krupp et al. 2000:330 [ref. 25117], Smith-Vaniz in Randall & Lim 2000:615 [ref. 25122], Nakabo 2002:800 [ref. 26001], Manilo & Bogorodsky 2003:S107 [ref. 27377], Kimura et al. in Kimura & Matsuura 2003:73 [ref. 27510], Springer & Smith-Vaniz 2008:29 [ref. 31826], Kimura 2009:116 [ref. 30425], Ho & Shao 2011:44 [ref. 31432], Yoshida et al. 2013:115 [ref. 34464], Psomadakis et al. 2015:215 [ref. 34104] as *kleini*, Motomura et al. 2017:105 [ref. 35490] as *kleini*, Ali et al. 2018:322 [ref. 36183], Kimura in Kimura et al. 2018:126 [ref. 36460], Eagderi et al. 2019:46 [ref. 37020], Hata in Koeda & Ho 2019:728 [ref. 42393], Habib & Islam 2020:Supplementary table p. 15 [ref. 38321], Psomadakis et al. 2020:416 [ref. 37272] as *kleini*, Gloerfelt-Tarp & Kailola 2022:169 [ref. 41223], Smith-Vaniz 2022:34 [ref. 39876], Eagderi et al. 2026:61 [ref. 42824], Giat et al. 2026:65 [ref. 43308], Sayyadzadeh & Esmaeili 2026:241 [ref. 42910], Seah et al. 2026:65 [ref. 43627], Siriwattanarat et al. 2026:50 [ref. 43293]).",
+     "status_history_list": [
+      {
+       "text": "Valid as \"*Caranx*\" *kleinii* (Bloch 1793) -- (Gunn 1990:37 [ref. 20141]).",
+       "reference_ids": [
+        20141
+       ],
+       "parsed": true,
+       "status": "Valid as \"",
+       "status_text": "Valid as \"",
+       "name": "Caranx",
+       "author": null,
+       "note": "\" *kleinii* (Bloch 1793)",
+       "citations": [
+        {
+         "authority": "Gunn 1990",
+         "page": "37",
+         "reference_id": 20141,
+         "note": null
+        }
+       ]
+      },
+      {
+       "text": "Valid as *Caranx kleinii* (Bloch 1793) -- (Hutchins 2001:33 [ref. 25847], Hoese & Gates 2006:1155 [ref. 28997], Larson et al. 2013:121 [ref. 32988]).",
+       "reference_ids": [
+        25847,
+        28997,
+        32988
+       ],
+       "parsed": true,
+       "status": "Valid",
+       "status_text": "Valid as",
+       "name": "Caranx kleinii",
+       "author": "(Bloch 1793)",
+       "note": null,
+       "citations": [
+        {
+         "authority": "Hutchins 2001",
+         "page": "33",
+         "reference_id": 25847,
+         "note": null
+        },
+        {
+         "authority": "Hoese & Gates 2006",
+         "page": "1155",
+         "reference_id": 28997,
+         "note": null
+        },
+        {
+         "authority": "Larson et al. 2013",
+         "page": "121",
+         "reference_id": 32988,
+         "note": null
+        }
+       ]
+      },
+      {
+       "text": "Valid as *Alepes kleinii* (Bloch 1793) -- (Randall 1995:174 [ref. 22896], Randall et al. 1997:162 [ref. 25919], Smith-Vaniz 1999:2688 [ref. 24833], Nakabo 2000:800 [ref. 25086], Krupp et al. 2000:330 [ref. 25117], Smith-Vaniz in Randall & Lim 2000:615 [ref. 25122], Nakabo 2002:800 [ref. 26001], Manilo & Bogorodsky 2003:S107 [ref. 27377], Kimura et al. in Kimura & Matsuura 2003:73 [ref. 27510], Springer & Smith-Vaniz 2008:29 [ref. 31826], Kimura 2009:116 [ref. 30425], Ho & Shao 2011:44 [ref. 31432], Yoshida et al. 2013:115 [ref. 34464], Psomadakis et al. 2015:215 [ref. 34104] as *kleini*, Motomura et al. 2017:105 [ref. 35490] as *kleini*, Ali et al. 2018:322 [ref. 36183], Kimura in Kimura et al. 2018:126 [ref. 36460], Eagderi et al. 2019:46 [ref. 37020], Hata in Koeda & Ho 2019:728 [ref. 42393], Habib & Islam 2020:Supplementary table p. 15 [ref. 38321], Psomadakis et al. 2020:416 [ref. 37272] as *kleini*, Gloerfelt-Tarp & Kailola 2022:169 [ref. 41223], Smith-Vaniz 2022:34 [ref. 39876], Eagderi et al. 2026:61 [ref. 42824], Giat et al. 2026:65 [ref. 43308], Sayyadzadeh & Esmaeili 2026:241 [ref. 42910], Seah et al. 2026:65 [ref. 43627], Siriwattanarat et al. 2026:50 [ref. 43293]).",
+       "reference_ids": [
+        22896,
+        25919,
+        24833,
+        25086,
+        25117,
+        25122,
+        26001,
+        27377,
+        27510,
+        31826,
+        30425,
+        31432,
+        34464,
+        34104,
+        35490,
+        36183,
+        36460,
+        37020,
+        42393,
+        38321,
+        37272,
+        41223,
+        39876,
+        42824,
+        43308,
+        42910,
+        43627,
+        43293
+       ],
+       "parsed": true,
+       "status": "Valid",
+       "status_text": "Valid as",
+       "name": "Alepes kleinii",
+       "author": "(Bloch 1793)",
+       "note": null,
+       "citations": [
+        {
+         "authority": "Randall 1995",
+         "page": "174",
+         "reference_id": 22896,
+         "note": null
+        },
+        {
+         "authority": "Randall et al. 1997",
+         "page": "162",
+         "reference_id": 25919,
+         "note": null
+        },
+        {
+         "authority": "Smith-Vaniz 1999",
+         "page": "2688",
+         "reference_id": 24833,
+         "note": null
+        },
+        {
+         "authority": "Nakabo 2000",
+         "page": "800",
+         "reference_id": 25086,
+         "note": null
+        },
+        {
+         "authority": "Krupp et al. 2000",
+         "page": "330",
+         "reference_id": 25117,
+         "note": null
+        },
+        {
+         "authority": "Smith-Vaniz in Randall & Lim 2000",
+         "page": "615",
+         "reference_id": 25122,
+         "note": null
+        },
+        {
+         "authority": "Nakabo 2002",
+         "page": "800",
+         "reference_id": 26001,
+         "note": null
+        },
+        {
+         "authority": "Manilo & Bogorodsky 2003",
+         "page": "S107",
+         "reference_id": 27377,
+         "note": null
+        },
+        {
+         "authority": "Kimura et al. in Kimura & Matsuura 2003",
+         "page": "73",
+         "reference_id": 27510,
+         "note": null
+        },
+        {
+         "authority": "Springer & Smith-Vaniz 2008",
+         "page": "29",
+         "reference_id": 31826,
+         "note": null
+        },
+        {
+         "authority": "Kimura 2009",
+         "page": "116",
+         "reference_id": 30425,
+         "note": null
+        },
+        {
+         "authority": "Ho & Shao 2011",
+         "page": "44",
+         "reference_id": 31432,
+         "note": null
+        },
+        {
+         "authority": "Yoshida et al. 2013",
+         "page": "115",
+         "reference_id": 34464,
+         "note": null
+        },
+        {
+         "authority": "Psomadakis et al. 2015",
+         "page": "215",
+         "reference_id": 34104,
+         "note": "as *kleini*"
+        },
+        {
+         "authority": "Motomura et al. 2017",
+         "page": "105",
+         "reference_id": 35490,
+         "note": "as *kleini*"
+        },
+        {
+         "authority": "Ali et al. 2018",
+         "page": "322",
+         "reference_id": 36183,
+         "note": null
+        },
+        {
+         "authority": "Kimura in Kimura et al. 2018",
+         "page": "126",
+         "reference_id": 36460,
+         "note": null
+        },
+        {
+         "authority": "Eagderi et al. 2019",
+         "page": "46",
+         "reference_id": 37020,
+         "note": null
+        },
+        {
+         "authority": "Hata in Koeda & Ho 2019",
+         "page": "728",
+         "reference_id": 42393,
+         "note": null
+        },
+        {
+         "authority": "Habib & Islam 2020",
+         "page": "Supplementary table p. 15",
+         "reference_id": 38321,
+         "note": null
+        },
+        {
+         "authority": "Psomadakis et al. 2020",
+         "page": "416",
+         "reference_id": 37272,
+         "note": "as *kleini*"
+        },
+        {
+         "authority": "Gloerfelt-Tarp & Kailola 2022",
+         "page": "169",
+         "reference_id": 41223,
+         "note": null
+        },
+        {
+         "authority": "Smith-Vaniz 2022",
+         "page": "34",
+         "reference_id": 39876,
+         "note": null
+        },
+        {
+         "authority": "Eagderi et al. 2026",
+         "page": "61",
+         "reference_id": 42824,
+         "note": null
+        },
+        {
+         "authority": "Giat et al. 2026",
+         "page": "65",
+         "reference_id": 43308,
+         "note": null
+        },
+        {
+         "authority": "Sayyadzadeh & Esmaeili 2026",
+         "page": "241",
+         "reference_id": 42910,
+         "note": null
+        },
+        {
+         "authority": "Seah et al. 2026",
+         "page": "65",
+         "reference_id": 43627,
+         "note": null
+        },
+        {
+         "authority": "Siriwattanarat et al. 2026",
+         "page": "50",
+         "reference_id": 43293,
+         "note": null
+        }
+       ]
+      }
+     ],
+     "comments": "On p. 73 of Bloch's Ichthyologie, v. 10 [ref. 21381].",
+     "type_catalog": "Type catalog: Paepke 1999:55 [ref. 24282].",
+     "primary_type": {
+      "kind": "Holotype (unique)",
+      "specimens": "ZMB 1580"
+     },
+     "other_types": null,
+     "type_locality": "Malabar coast, India.",
+     "distribution": "Indo-West Pacific: Persian Gulf and Pakistan east to Philippines and New Guinea, north to northern Vietnam and Taiwan, south to Kimberley (northern Australia) and Queensland (Australia).  IUCN (2017): Least Concern.",
+     "distribution_text": "Indo-West Pacific: Persian Gulf and Pakistan east to Philippines and New Guinea, north to northern Vietnam and Taiwan, south to Kimberley (northern Australia) and Queensland (Australia).",
+     "iucn": {
+      "year": 2017,
+      "status": "Least Concern"
+     },
+     "synonyms": [
+      {
+       "id": 34603,
+       "name": "Caranx cambon",
+       "author": "Cuvier [G.]",
+       "year": "1833",
+       "status_detail": null
+      },
+      {
+       "id": 34598,
+       "name": "Caranx kalla",
+       "author": "Cuvier [G.]",
+       "year": "1833",
+       "status_detail": null
+      },
+      {
+       "id": 34624,
+       "name": "Caranx microchir",
+       "author": "Cuvier [G.]",
+       "year": "1833",
+       "status_detail": null
+      },
+      {
+       "id": 34602,
+       "name": "Caranx para",
+       "author": "Cuvier [G.]",
+       "year": "1833",
+       "status_detail": null
+      },
+      {
+       "id": 46155,
+       "name": "Caranx cancroides",
+       "author": "Richardson [J.]",
+       "year": "1846",
+       "status_detail": null
+      },
+      {
+       "id": 34622,
+       "name": "Selar megalaspis",
+       "author": "Bleeker [P.]",
+       "year": "1854",
+       "status_detail": null
+      },
+      {
+       "id": 34599,
+       "name": "Caranx calla",
+       "author": "Günther [A.]",
+       "year": "1860",
+       "status_detail": "Misspelling"
+      },
+      {
+       "id": 34609,
+       "name": "Selar micropus",
+       "author": "Bleeker [P.]",
+       "year": "1860",
+       "status_detail": null
+      },
+      {
+       "id": 34611,
+       "name": "Micropteryx queenslandiae",
+       "author": "De Vis [C. W.]",
+       "year": "1884",
+       "status_detail": null
+      },
+      {
+       "id": 55101,
+       "name": "Caranx (Atule) miyakamii",
+       "author": "Wakiya [Y.]",
+       "year": "1924",
+       "status_detail": null
+      },
+      {
+       "id": 43767,
+       "name": "Caranx queenslandiae chloroscombroides",
+       "author": "Nichols [J. T.]",
+       "year": "1942",
+       "status_detail": null
+      }
+     ]
+    },
+    {
+     "id": 34603,
+     "name": "Caranx cambon",
+     "epithet": "cambon",
+     "described_in": "Caranx",
+     "infrasubspecific_rank": null,
+     "author": "Cuvier [G.]",
+     "year": "1833",
+     "available": true,
+     "status": "Synonym",
+     "status_detail": null,
+     "is_valid": false,
+     "current_name": "Alepes kleinii",
+     "current_author": "(Bloch 1793)",
+     "current_status_text": "Synonym of *Alepes kleinii* (Bloch 1793).",
+     "family": "Carangidae",
+     "subfamily": "Caranginae",
+     "habitat": {
+      "marine": true,
+      "brackish": false,
+      "freshwater": false
+     },
+     "reference_id": 1002,
+     "qualification": "in Cuvier & Valenciennes",
+     "original_description": {
+      "reference_id": 1002,
+      "journal": "Histoire naturelle des poissons",
+      "volume": "v. 9",
+      "pages": "60",
+      "illustrations": null
+     },
+     "current_genus": "Alepes",
+     "current_species": "kleinii",
+     "status_history": "▌Synonym of *Alepes para* (Cuvier 1833) -- (authors).  ▌Synonym of *Alepes kleinii* (Bloch 1793).",
+     "status_history_list": [
+      {
+       "text": "Synonym of *Alepes para* (Cuvier 1833) -- (authors).",
+       "reference_ids": [],
+       "parsed": false,
+       "status": null,
+       "status_text": null,
+       "name": null,
+       "author": null,
+       "note": null,
+       "citations": []
+      },
+      {
+       "text": "Synonym of *Alepes kleinii* (Bloch 1793).",
+       "reference_ids": [],
+       "parsed": true,
+       "status": "Synonym",
+       "status_text": "Synonym of",
+       "name": "Alepes kleinii",
+       "author": "(Bloch 1793)",
+       "note": null,
+       "citations": []
+      }
+     ],
+     "comments": null,
+     "type_catalog": "Type catalog: Smith-Vaniz et al. 1979:9 [ref. 12247].",
+     "primary_type": {
+      "kind": null,
+      "specimens": null
+     },
+     "other_types": "Syntypes: MNHN 0000-5860 (6).",
+     "type_locality": "Jakarta, Java, Indonesia.",
+     "distribution": null,
+     "distribution_text": null,
+     "iucn": null,
+     "synonyms": []
+    },
+    {
+     "id": 34598,
+     "name": "Caranx kalla",
+     "epithet": "kalla",
+     "described_in": "Caranx",
+     "infrasubspecific_rank": null,
+     "author": "Cuvier [G.]",
+     "year": "1833",
+     "available": true,
+     "status": "Synonym",
+     "status_detail": null,
+     "is_valid": false,
+     "current_name": "Alepes kleinii",
+     "current_author": "(Bloch 1793)",
+     "current_status_text": "Synonym of *Alepes kleinii* (Bloch 1793).",
+     "family": "Carangidae",
+     "subfamily": "Caranginae",
+     "habitat": {
+      "marine": true,
+      "brackish": false,
+      "freshwater": false
+     },
+     "reference_id": 1002,
+     "qualification": "in Cuvier & Valenciennes",
+     "original_description": {
+      "reference_id": 1002,
+      "journal": "Histoire naturelle des poissons",
+      "volume": "v. 9",
+      "pages": "49",
+      "illustrations": null
+     },
+     "current_genus": "Alepes",
+     "current_species": "kleinii",
+     "status_history": "▌Valid as *Atule kalla* (Cuvier 1833) -- (Herre 1940:13 [ref. 43194]).  ▌Synonym of *Alepes djedaba* (Forsskål 1775) -- (Dor 1984:123 [ref. 29757]).   ▌Valid as *Caranx kalla* Cuvier 1833 -- (Chen et al. 1997:65 [ref. 26476]).  ▌Synonym of *Alepes kleinii* (Bloch 1793) -- (Randall 1995:174 [ref. 22896], Eagderi et al. 2019:46 [ref. 37020], Smith-Vaniz 2022:34 [ref. 39876]).",
+     "status_history_list": [
+      {
+       "text": "Valid as *Atule kalla* (Cuvier 1833) -- (Herre 1940:13 [ref. 43194]).",
+       "reference_ids": [
+        43194
+       ],
+       "parsed": true,
+       "status": "Valid",
+       "status_text": "Valid as",
+       "name": "Atule kalla",
+       "author": "(Cuvier 1833)",
+       "note": null,
+       "citations": [
+        {
+         "authority": "Herre 1940",
+         "page": "13",
+         "reference_id": 43194,
+         "note": null
+        }
+       ]
+      },
+      {
+       "text": "Synonym of *Alepes djedaba* (Forsskål 1775) -- (Dor 1984:123 [ref. 29757]).",
+       "reference_ids": [
+        29757
+       ],
+       "parsed": true,
+       "status": "Synonym",
+       "status_text": "Synonym of",
+       "name": "Alepes djedaba",
+       "author": "(Forsskål 1775)",
+       "note": null,
+       "citations": [
+        {
+         "authority": "Dor 1984",
+         "page": "123",
+         "reference_id": 29757,
+         "note": null
+        }
+       ]
+      },
+      {
+       "text": "Valid as *Caranx kalla* Cuvier 1833 -- (Chen et al. 1997:65 [ref. 26476]).",
+       "reference_ids": [
+        26476
+       ],
+       "parsed": true,
+       "status": "Valid",
+       "status_text": "Valid as",
+       "name": "Caranx kalla",
+       "author": "Cuvier 1833",
+       "note": null,
+       "citations": [
+        {
+         "authority": "Chen et al. 1997",
+         "page": "65",
+         "reference_id": 26476,
+         "note": null
+        }
+       ]
+      },
+      {
+       "text": "Synonym of *Alepes kleinii* (Bloch 1793) -- (Randall 1995:174 [ref. 22896], Eagderi et al. 2019:46 [ref. 37020], Smith-Vaniz 2022:34 [ref. 39876]).",
+       "reference_ids": [
+        22896,
+        37020,
+        39876
+       ],
+       "parsed": true,
+       "status": "Synonym",
+       "status_text": "Synonym of",
+       "name": "Alepes kleinii",
+       "author": "(Bloch 1793)",
+       "note": null,
+       "citations": [
+        {
+         "authority": "Randall 1995",
+         "page": "174",
+         "reference_id": 22896,
+         "note": null
+        },
+        {
+         "authority": "Eagderi et al. 2019",
+         "page": "46",
+         "reference_id": 37020,
+         "note": null
+        },
+        {
+         "authority": "Smith-Vaniz 2022",
+         "page": "34",
+         "reference_id": 39876,
+         "note": null
+        }
+       ]
+      }
+     ],
+     "comments": "Spelled *calla* by Günther 1860:433 [ref. 1963].  Lectotype selected by Smith-Vaniz et al. 1979:13 [ref. 12247].",
+     "type_catalog": "Type catalog: Smith-Vaniz et al. 1979:12-13 [ref. 12247].",
+     "primary_type": {
+      "kind": "Lectotype",
+      "specimens": "MNHN A-6081"
+     },
+     "other_types": "Paralectotypes: MNHN A-6082 (1), A-6126 (1), A-6127 (1, dry), A-6128 (1, dry), A-6129 (1, dry), A-6145 (1, dry), A-6204 (2), A-6203 (2), 5858 (1).",
+     "type_locality": "Malabar, India.",
+     "distribution": null,
+     "distribution_text": null,
+     "iucn": null,
+     "synonyms": []
+    },
+    {
+     "id": 34624,
+     "name": "Caranx microchir",
+     "epithet": "microchir",
+     "described_in": "Caranx",
+     "infrasubspecific_rank": null,
+     "author": "Cuvier [G.]",
+     "year": "1833",
+     "available": true,
+     "status": "Synonym",
+     "status_detail": null,
+     "is_valid": false,
+     "current_name": "Alepes kleinii",
+     "current_author": "(Bloch 1793)",
+     "current_status_text": "Synonym of *Alepes kleinii* (Bloch 1793).",
+     "family": "Carangidae",
+     "subfamily": "Caranginae",
+     "habitat": {
+      "marine": true,
+      "brackish": false,
+      "freshwater": false
+     },
+     "reference_id": 1002,
+     "qualification": "in Cuvier & Valenciennes",
+     "original_description": {
+      "reference_id": 1002,
+      "journal": "Histoire naturelle des poissons",
+      "volume": "v. 9",
+      "pages": "59",
+      "illustrations": null
+     },
+     "current_genus": "Alepes",
+     "current_species": "kleinii",
+     "status_history": "▌Synonym of *Alepes para* (Cuvier 1833).  ▌Synonym of \"*Caranx*\" *kleinii* (Bloch 1793) -- (W. Smith-Vaniz, pers. comm.).  ▌Synonym of \"*Alepes*\" *kleinii* (Bloch 1793) -- (Smith-Vaniz 1999:2688 [ref. 24833]).",
+     "status_history_list": [
+      {
+       "text": "Synonym of *Alepes para* (Cuvier 1833).",
+       "reference_ids": [],
+       "parsed": true,
+       "status": "Synonym",
+       "status_text": "Synonym of",
+       "name": "Alepes para",
+       "author": "(Cuvier 1833)",
+       "note": null,
+       "citations": []
+      },
+      {
+       "text": "Synonym of \"*Caranx*\" *kleinii* (Bloch 1793) -- (W. Smith-Vaniz, pers. comm.).",
+       "reference_ids": [],
+       "parsed": false,
+       "status": null,
+       "status_text": null,
+       "name": null,
+       "author": null,
+       "note": null,
+       "citations": []
+      },
+      {
+       "text": "Synonym of \"*Alepes*\" *kleinii* (Bloch 1793) -- (Smith-Vaniz 1999:2688 [ref. 24833]).",
+       "reference_ids": [
+        24833
+       ],
+       "parsed": true,
+       "status": "Synonym of \"",
+       "status_text": "Synonym of \"",
+       "name": "Alepes",
+       "author": null,
+       "note": "\" *kleinii* (Bloch 1793)",
+       "citations": [
+        {
+         "authority": "Smith-Vaniz 1999",
+         "page": "2688",
+         "reference_id": 24833,
+         "note": null
+        }
+       ]
+      }
+     ],
+     "comments": null,
+     "type_catalog": "Type catalog: Smith-Vaniz et al. 1979:15 [ref. 12247].",
+     "primary_type": {
+      "kind": null,
+      "specimens": null
+     },
+     "other_types": "Syntypes: MNHN A-6171 (5, poor condition).",
+     "type_locality": "Sunda Strait, Indonesia.",
+     "distribution": null,
+     "distribution_text": null,
+     "iucn": null,
+     "synonyms": []
+    },
+    {
+     "id": 34602,
+     "name": "Caranx para",
+     "epithet": "para",
+     "described_in": "Caranx",
+     "infrasubspecific_rank": null,
+     "author": "Cuvier [G.]",
+     "year": "1833",
+     "available": true,
+     "status": "Synonym",
+     "status_detail": null,
+     "is_valid": false,
+     "current_name": "Alepes kleinii",
+     "current_author": "(Bloch 1793)",
+     "current_status_text": "Synonym of *Alepes kleinii* (Bloch 1793).",
+     "family": "Carangidae",
+     "subfamily": "Caranginae",
+     "habitat": {
+      "marine": true,
+      "brackish": false,
+      "freshwater": false
+     },
+     "reference_id": 1002,
+     "qualification": "in Cuvier & Valenciennes",
+     "original_description": {
+      "reference_id": 1002,
+      "journal": "Histoire naturelle des poissons",
+      "volume": "v. 9",
+      "pages": "58",
+      "illustrations": null
+     },
+     "current_genus": "Alepes",
+     "current_species": "kleinii",
+     "status_history": "▌Valid as *Alepes para* (Cuvier 1833) -- (Gushiken in Masuda et al. 1984:155 [ref. 6441]).  ▌Valid as *Caranx para* Cuvier 1833 -- (Allen & Swainston 1988:72 [ref. 25477], Paxton et al. 1989:578 [ref. 12442], Randall et al. 1990:162 [ref. 15987], Krishnan & Mishra 1993:223 [ref. 24016], Allen 1997:114 [ref. 23977], Mishra & Srinivasan 1999:245 [ref. 24754], Iwatsuki et al. 2000:99 [ref. 26368], Hutchins 2001:33 [ref. 25847], Mishra & Krishnan 2003:31 [ref. 27712]).  ▌Synonym of *Alepes kleinii* (Bloch 1793) -- (Randall 1995:174 [ref. 22896], Smith-Vaniz 1999:2688 [ref. 24833] as \"*Alepes*\", Smith-Vaniz 2001:577 [ref. 25284], Hoese & Gates 2006:1156 [ref. 28997], Ali et al. 2018:323 [ref. 36183], Smith-Vaniz 2022:34 [ref. 39876]).",
+     "status_history_list": [
+      {
+       "text": "Valid as *Alepes para* (Cuvier 1833) -- (Gushiken in Masuda et al. 1984:155 [ref. 6441]).",
+       "reference_ids": [
+        6441
+       ],
+       "parsed": true,
+       "status": "Valid",
+       "status_text": "Valid as",
+       "name": "Alepes para",
+       "author": "(Cuvier 1833)",
+       "note": null,
+       "citations": [
+        {
+         "authority": "Gushiken in Masuda et al. 1984",
+         "page": "155",
+         "reference_id": 6441,
+         "note": null
+        }
+       ]
+      },
+      {
+       "text": "Valid as *Caranx para* Cuvier 1833 -- (Allen & Swainston 1988:72 [ref. 25477], Paxton et al. 1989:578 [ref. 12442], Randall et al. 1990:162 [ref. 15987], Krishnan & Mishra 1993:223 [ref. 24016], Allen 1997:114 [ref. 23977], Mishra & Srinivasan 1999:245 [ref. 24754], Iwatsuki et al. 2000:99 [ref. 26368], Hutchins 2001:33 [ref. 25847], Mishra & Krishnan 2003:31 [ref. 27712]).",
+       "reference_ids": [
+        25477,
+        12442,
+        15987,
+        24016,
+        23977,
+        24754,
+        26368,
+        25847,
+        27712
+       ],
+       "parsed": true,
+       "status": "Valid",
+       "status_text": "Valid as",
+       "name": "Caranx para",
+       "author": "Cuvier 1833",
+       "note": null,
+       "citations": [
+        {
+         "authority": "Allen & Swainston 1988",
+         "page": "72",
+         "reference_id": 25477,
+         "note": null
+        },
+        {
+         "authority": "Paxton et al. 1989",
+         "page": "578",
+         "reference_id": 12442,
+         "note": null
+        },
+        {
+         "authority": "Randall et al. 1990",
+         "page": "162",
+         "reference_id": 15987,
+         "note": null
+        },
+        {
+         "authority": "Krishnan & Mishra 1993",
+         "page": "223",
+         "reference_id": 24016,
+         "note": null
+        },
+        {
+         "authority": "Allen 1997",
+         "page": "114",
+         "reference_id": 23977,
+         "note": null
+        },
+        {
+         "authority": "Mishra & Srinivasan 1999",
+         "page": "245",
+         "reference_id": 24754,
+         "note": null
+        },
+        {
+         "authority": "Iwatsuki et al. 2000",
+         "page": "99",
+         "reference_id": 26368,
+         "note": null
+        },
+        {
+         "authority": "Hutchins 2001",
+         "page": "33",
+         "reference_id": 25847,
+         "note": null
+        },
+        {
+         "authority": "Mishra & Krishnan 2003",
+         "page": "31",
+         "reference_id": 27712,
+         "note": null
+        }
+       ]
+      },
+      {
+       "text": "Synonym of *Alepes kleinii* (Bloch 1793) -- (Randall 1995:174 [ref. 22896], Smith-Vaniz 1999:2688 [ref. 24833] as \"*Alepes*\", Smith-Vaniz 2001:577 [ref. 25284], Hoese & Gates 2006:1156 [ref. 28997], Ali et al. 2018:323 [ref. 36183], Smith-Vaniz 2022:34 [ref. 39876]).",
+       "reference_ids": [
+        22896,
+        24833,
+        25284,
+        28997,
+        36183,
+        39876
+       ],
+       "parsed": true,
+       "status": "Synonym",
+       "status_text": "Synonym of",
+       "name": "Alepes kleinii",
+       "author": "(Bloch 1793)",
+       "note": null,
+       "citations": [
+        {
+         "authority": "Randall 1995",
+         "page": "174",
+         "reference_id": 22896,
+         "note": null
+        },
+        {
+         "authority": "Smith-Vaniz 1999",
+         "page": "2688",
+         "reference_id": 24833,
+         "note": "as \"*Alepes*\""
+        },
+        {
+         "authority": "Smith-Vaniz 2001",
+         "page": "577",
+         "reference_id": 25284,
+         "note": null
+        },
+        {
+         "authority": "Hoese & Gates 2006",
+         "page": "1156",
+         "reference_id": 28997,
+         "note": null
+        },
+        {
+         "authority": "Ali et al. 2018",
+         "page": "323",
+         "reference_id": 36183,
+         "note": null
+        },
+        {
+         "authority": "Smith-Vaniz 2022",
+         "page": "34",
+         "reference_id": 39876,
+         "note": null
+        }
+       ]
+      }
+     ],
+     "comments": null,
+     "type_catalog": "Type catalog: Smith-Vaniz et al. 1979:15-16 [ref. 12247] with A.6161 as holotype; MNHN A.6161 designated lectotype by Eschmeyer 1998:1283 [ref. 23416].",
+     "primary_type": {
+      "kind": "Lectotype",
+      "specimens": "MNHN A-6161"
+     },
+     "other_types": "Paralectotypes: MNHN A-6104 (1), A-6105 (2).",
+     "type_locality": "Malabar, India.",
+     "distribution": null,
+     "distribution_text": null,
+     "iucn": null,
+     "synonyms": []
+    },
+    {
+     "id": 46155,
+     "name": "Caranx cancroides",
+     "epithet": "cancroides",
+     "described_in": "Caranx",
+     "infrasubspecific_rank": null,
+     "author": "Richardson [J.]",
+     "year": "1846",
+     "available": true,
+     "status": "Synonym",
+     "status_detail": null,
+     "is_valid": false,
+     "current_name": "Alepes kleinii",
+     "current_author": "(Bloch 1793)",
+     "current_status_text": "Synonym of *Alepes kleinii* (Bloch 1793).",
+     "family": "Carangidae",
+     "subfamily": "Caranginae",
+     "habitat": {
+      "marine": true,
+      "brackish": false,
+      "freshwater": false
+     },
+     "reference_id": 3742,
+     "qualification": null,
+     "original_description": {
+      "reference_id": 3742,
+      "journal": "Report of the British Association for the Advancement of Science",
+      "volume": "15th meeting [1845]",
+      "pages": "274",
+      "illustrations": null
+     },
+     "current_genus": "Alepes",
+     "current_species": "kleinii",
+     "status_history": "▌Synonym of *Alepes kleinii* (Bloch 1793).",
+     "status_history_list": [
+      {
+       "text": "Synonym of *Alepes kleinii* (Bloch 1793).",
+       "reference_ids": [],
+       "parsed": true,
+       "status": "Synonym",
+       "status_text": "Synonym of",
+       "name": "Alepes kleinii",
+       "author": "(Bloch 1793)",
+       "note": null,
+       "citations": []
+      }
+     ],
+     "comments": "Based on a Reeves drawing and one specimen (see Whitehead 1970:213 [ref. 11606]).",
+     "type_catalog": null,
+     "primary_type": {
+      "kind": null,
+      "specimens": "Cambridge Philosophical Soc. (whereabouts unknown)"
+     },
+     "other_types": null,
+     "type_locality": "Canton, China; China Seas.",
+     "distribution": null,
+     "distribution_text": null,
+     "iucn": null,
+     "synonyms": []
+    },
+    {
+     "id": 34622,
+     "name": "Selar megalaspis",
+     "epithet": "megalaspis",
+     "described_in": "Selar",
+     "infrasubspecific_rank": null,
+     "author": "Bleeker [P.]",
+     "year": "1854",
+     "available": true,
+     "status": "Synonym",
+     "status_detail": null,
+     "is_valid": false,
+     "current_name": "Alepes kleinii",
+     "current_author": "(Bloch 1793)",
+     "current_status_text": "Synonym of *Alepes kleinii* (Bloch 1793).",
+     "family": "Carangidae",
+     "subfamily": "Caranginae",
+     "habitat": {
+      "marine": true,
+      "brackish": false,
+      "freshwater": false
+     },
+     "reference_id": 5965,
+     "qualification": null,
+     "original_description": {
+      "reference_id": 5965,
+      "journal": "Natuurkundig Tijdschrift voor Nederlandsch Indië",
+      "volume": "v. 5 (no. 3)",
+      "pages": "502",
+      "illustrations": null
+     },
+     "current_genus": "Alepes",
+     "current_species": "kleinii",
+     "status_history": "▌Valid as *Atule megalaspis* (Bleeker 1854) -- (Herre 1945:148 [ref. 43205]).  ▌Synonym of *Alepes kleinii* (Bloch 1793).",
+     "status_history_list": [
+      {
+       "text": "Valid as *Atule megalaspis* (Bleeker 1854) -- (Herre 1945:148 [ref. 43205]).",
+       "reference_ids": [
+        43205
+       ],
+       "parsed": true,
+       "status": "Valid",
+       "status_text": "Valid as",
+       "name": "Atule megalaspis",
+       "author": "(Bleeker 1854)",
+       "note": null,
+       "citations": [
+        {
+         "authority": "Herre 1945",
+         "page": "148",
+         "reference_id": 43205,
+         "note": null
+        }
+       ]
+      },
+      {
+       "text": "Synonym of *Alepes kleinii* (Bloch 1793).",
+       "reference_ids": [],
+       "parsed": true,
+       "status": "Synonym",
+       "status_text": "Synonym of",
+       "name": "Alepes kleinii",
+       "author": "(Bloch 1793)",
+       "note": null,
+       "citations": []
+      }
+     ],
+     "comments": null,
+     "type_catalog": null,
+     "primary_type": {
+      "kind": null,
+      "specimens": null
+     },
+     "other_types": "Syntypes: (2) RMNH 6077 (2), 24277 (1).",
+     "type_locality": "Priaman, Sumatra, Indonesia.",
+     "distribution": null,
+     "distribution_text": null,
+     "iucn": null,
+     "synonyms": []
+    },
+    {
+     "id": 34599,
+     "name": "Caranx calla",
+     "epithet": "calla",
+     "described_in": "Caranx",
+     "infrasubspecific_rank": null,
+     "author": "Günther [A.]",
+     "year": "1860",
+     "available": false,
+     "status": "Synonym",
+     "status_detail": "Misspelling",
+     "is_valid": false,
+     "current_name": "Alepes kleinii",
+     "current_author": "(Bloch 1793)",
+     "current_status_text": "Synonym of *Alepes kleinii* (Bloch 1793).",
+     "family": "Carangidae",
+     "subfamily": "Caranginae",
+     "habitat": {
+      "marine": false,
+      "brackish": false,
+      "freshwater": false
+     },
+     "reference_id": 1963,
+     "qualification": null,
+     "original_description": {
+      "reference_id": 1963,
+      "journal": "Catalogue of the fishes in the British Museum",
+      "volume": "v. 2",
+      "pages": "433",
+      "illustrations": null
+     },
+     "current_genus": "Alepes",
+     "current_species": "kleinii",
+     "status_history": "▌In the synonymy of *Caranx kalla* Cuvier 1833.",
+     "status_history_list": [
+      {
+       "text": "In the synonymy of *Caranx kalla* Cuvier 1833.",
+       "reference_ids": [],
+       "parsed": true,
+       "status": "In the synonymy",
+       "status_text": "In the synonymy of",
+       "name": "Caranx kalla",
+       "author": "Cuvier 1833",
+       "note": null,
+       "citations": []
+      }
+     ],
+     "comments": "Incorrect subsequent spelling for *Caranx kalla* Cuvier 1833.",
+     "type_catalog": null,
+     "primary_type": {
+      "kind": null,
+      "specimens": null
+     },
+     "other_types": null,
+     "type_locality": null,
+     "distribution": null,
+     "distribution_text": null,
+     "iucn": null,
+     "synonyms": []
+    },
+    {
+     "id": 34609,
+     "name": "Selar micropus",
+     "epithet": "micropus",
+     "described_in": "Selar",
+     "infrasubspecific_rank": null,
+     "author": "Bleeker [P.]",
+     "year": "1860",
+     "available": true,
+     "status": "Synonym",
+     "status_detail": null,
+     "is_valid": false,
+     "current_name": "Alepes kleinii",
+     "current_author": "(Bloch 1793)",
+     "current_status_text": "Synonym of *Alepes kleinii* (Bloch 1793).",
+     "family": "Carangidae",
+     "subfamily": "Caranginae",
+     "habitat": {
+      "marine": true,
+      "brackish": false,
+      "freshwater": false
+     },
+     "reference_id": 377,
+     "qualification": null,
+     "original_description": {
+      "reference_id": 377,
+      "journal": "Acta Societatis Regiae Scientiarum Indo-Neêrlandicae",
+      "volume": "v. 8 (art. 4)",
+      "pages": "39",
+      "illustrations": null
+     },
+     "current_genus": "Alepes",
+     "current_species": "kleinii",
+     "status_history": "▌Synonym of *Alepes kleinii* (Bloch 1793).",
+     "status_history_list": [
+      {
+       "text": "Synonym of *Alepes kleinii* (Bloch 1793).",
+       "reference_ids": [],
+       "parsed": true,
+       "status": "Synonym",
+       "status_text": "Synonym of",
+       "name": "Alepes kleinii",
+       "author": "(Bloch 1793)",
+       "note": null,
+       "citations": []
+      }
+     ],
+     "comments": null,
+     "type_catalog": null,
+     "primary_type": {
+      "kind": "Holotype (unique)",
+      "specimens": "whereabouts unknown"
+     },
+     "other_types": null,
+     "type_locality": "Sungiduri, Borneo.",
+     "distribution": null,
+     "distribution_text": null,
+     "iucn": null,
+     "synonyms": []
+    },
+    {
+     "id": 34611,
+     "name": "Micropteryx queenslandiae",
+     "epithet": "queenslandiae",
+     "described_in": "Micropteryx",
+     "infrasubspecific_rank": null,
+     "author": "De Vis [C. W.]",
+     "year": "1884",
+     "available": true,
+     "status": "Synonym",
+     "status_detail": null,
+     "is_valid": false,
+     "current_name": "Alepes kleinii",
+     "current_author": "(Bloch 1793)",
+     "current_status_text": "Synonym of *Alepes kleinii* (Bloch 1793).",
+     "family": "Carangidae",
+     "subfamily": "Caranginae",
+     "habitat": {
+      "marine": true,
+      "brackish": false,
+      "freshwater": false
+     },
+     "reference_id": 4899,
+     "qualification": null,
+     "original_description": {
+      "reference_id": 4899,
+      "journal": "Proceedings of the Linnean Society of New South Wales",
+      "volume": "v. 9 (pt 3)",
+      "pages": "541",
+      "illustrations": null
+     },
+     "current_genus": "Alepes",
+     "current_species": "kleinii",
+     "status_history": "▌Synonym of *Caranx para* Cuvier 1833 -- (Paxton et al. 1989:578 [ref. 12442]).  ▌Synonym of \"*Caranx*\" kleini (Bloch 1793) -- (Gunn 1990:37 [ref. 20141]).  ▌Synonym of *Alepes kleinii* (Bloch 1793) -- (Hoese & Gates 2006:1156 [ref. 28997]).",
+     "status_history_list": [
+      {
+       "text": "Synonym of *Caranx para* Cuvier 1833 -- (Paxton et al. 1989:578 [ref. 12442]).",
+       "reference_ids": [
+        12442
+       ],
+       "parsed": true,
+       "status": "Synonym",
+       "status_text": "Synonym of",
+       "name": "Caranx para",
+       "author": "Cuvier 1833",
+       "note": null,
+       "citations": [
+        {
+         "authority": "Paxton et al. 1989",
+         "page": "578",
+         "reference_id": 12442,
+         "note": null
+        }
+       ]
+      },
+      {
+       "text": "Synonym of \"*Caranx*\" kleini (Bloch 1793) -- (Gunn 1990:37 [ref. 20141]).",
+       "reference_ids": [
+        20141
+       ],
+       "parsed": true,
+       "status": "Synonym of \"",
+       "status_text": "Synonym of \"",
+       "name": "Caranx",
+       "author": "\" kleini (Bloch 1793)",
+       "note": null,
+       "citations": [
+        {
+         "authority": "Gunn 1990",
+         "page": "37",
+         "reference_id": 20141,
+         "note": null
+        }
+       ]
+      },
+      {
+       "text": "Synonym of *Alepes kleinii* (Bloch 1793) -- (Hoese & Gates 2006:1156 [ref. 28997]).",
+       "reference_ids": [
+        28997
+       ],
+       "parsed": true,
+       "status": "Synonym",
+       "status_text": "Synonym of",
+       "name": "Alepes kleinii",
+       "author": "(Bloch 1793)",
+       "note": null,
+       "citations": [
+        {
+         "authority": "Hoese & Gates 2006",
+         "page": "1156",
+         "reference_id": 28997,
+         "note": null
+        }
+       ]
+      }
+     ],
+     "comments": null,
+     "type_catalog": null,
+     "primary_type": {
+      "kind": "Holotype (unique)",
+      "specimens": "not at QM"
+     },
+     "other_types": null,
+     "type_locality": "Queensland coast, Australia.",
+     "distribution": null,
+     "distribution_text": null,
+     "iucn": null,
+     "synonyms": []
+    },
+    {
+     "id": 55101,
+     "name": "Caranx (Atule) miyakamii",
+     "epithet": "miyakamii",
+     "described_in": "Caranx (Atule)",
+     "infrasubspecific_rank": null,
+     "author": "Wakiya [Y.]",
+     "year": "1924",
+     "available": true,
+     "status": "Synonym",
+     "status_detail": null,
+     "is_valid": false,
+     "current_name": "Alepes kleinii",
+     "current_author": "(Bloch 1793)",
+     "current_status_text": "Synonym of *Alepes kleinii* (Bloch 1793).",
+     "family": "Carangidae",
+     "subfamily": "Caranginae",
+     "habitat": {
+      "marine": true,
+      "brackish": false,
+      "freshwater": false
+     },
+     "reference_id": 4570,
+     "qualification": null,
+     "original_description": {
+      "reference_id": 4570,
+      "journal": "Annals of the Carnegie Museum",
+      "volume": "v. 15 (nos 2-3)",
+      "pages": "201",
+      "illustrations": "Pl. 29 (fig. 4)"
+     },
+     "current_genus": "Alepes",
+     "current_species": "kleinii",
+     "status_history": "▌Synonym of *Alepes kleinii* (Bloch 1793) -- (Ho & Shao 2011:44 [ref. 31432]).",
+     "status_history_list": [
+      {
+       "text": "Synonym of *Alepes kleinii* (Bloch 1793) -- (Ho & Shao 2011:44 [ref. 31432]).",
+       "reference_ids": [
+        31432
+       ],
+       "parsed": true,
+       "status": "Synonym",
+       "status_text": "Synonym of",
+       "name": "Alepes kleinii",
+       "author": "(Bloch 1793)",
+       "note": null,
+       "citations": [
+        {
+         "authority": "Ho & Shao 2011",
+         "page": "44",
+         "reference_id": 31432,
+         "note": null
+        }
+       ]
+      }
+     ],
+     "comments": null,
+     "type_catalog": "Type catalog: Henn 1928:90 [ref. 12305], Ibarra & Stewart 1987:20 [ref. 12367], Ho & Shao 2011:44 [ref. 31432].",
+     "primary_type": {
+      "kind": "Holotype (unique)",
+      "specimens": "FMNH 59407 [ex CM 7742]"
+     },
+     "other_types": null,
+     "type_locality": "Taiwan [Formosa].",
+     "distribution": null,
+     "distribution_text": null,
+     "iucn": null,
+     "synonyms": []
+    },
+    {
+     "id": 43767,
+     "name": "Caranx queenslandiae chloroscombroides",
+     "epithet": "chloroscombroides",
+     "described_in": "Caranx queenslandiae",
+     "infrasubspecific_rank": null,
+     "author": "Nichols [J. T.]",
+     "year": "1942",
+     "available": true,
+     "status": "Synonym",
+     "status_detail": null,
+     "is_valid": false,
+     "current_name": "Alepes kleinii",
+     "current_author": "(Bloch 1793)",
+     "current_status_text": "Synonym of *Alepes kleinii* (Bloch 1793).",
+     "family": "Carangidae",
+     "subfamily": "Caranginae",
+     "habitat": {
+      "marine": true,
+      "brackish": false,
+      "freshwater": false
+     },
+     "reference_id": 13213,
+     "qualification": null,
+     "original_description": {
+      "reference_id": 13213,
+      "journal": "Copeia",
+      "volume": "1942 (no. 4)",
+      "pages": "228",
+      "illustrations": null
+     },
+     "current_genus": "Alepes",
+     "current_species": "kleinii",
+     "status_history": "▌Synonym of *Alepes kleinii* (Bloch 1793).",
+     "status_history_list": [
+      {
+       "text": "Synonym of *Alepes kleinii* (Bloch 1793).",
+       "reference_ids": [],
+       "parsed": true,
+       "status": "Synonym",
+       "status_text": "Synonym of",
+       "name": "Alepes kleinii",
+       "author": "(Bloch 1793)",
+       "note": null,
+       "citations": []
+      }
+     ],
+     "comments": null,
+     "type_catalog": null,
+     "primary_type": {
+      "kind": "Holotype (unique)",
+      "specimens": "AMNH 15942"
+     },
+     "other_types": null,
+     "type_locality": "Java or Sumatra, Indonesia (exact data lost).",
+     "distribution": null,
+     "distribution_text": null,
+     "iucn": null,
+     "synonyms": []
+    }
+   ]
+  },
+  {
+   "input": "Sebastes caurinus",
+   "matches": [
+    {
+     "id": 42411,
+     "name": "Sebastes caurinus",
+     "epithet": "caurinus",
+     "described_in": "Sebastes",
+     "infrasubspecific_rank": null,
+     "author": "Richardson [J.]",
+     "year": "1844",
+     "available": true,
+     "status": "Valid",
+     "status_detail": null,
+     "is_valid": true,
+     "current_name": "Sebastes caurinus",
+     "current_author": "Richardson 1844",
+     "current_status_text": "Valid as *Sebastes caurinus* Richardson 1844.",
+     "family": "Scorpaenidae",
+     "subfamily": "Sebastinae",
+     "habitat": {
+      "marine": true,
+      "brackish": false,
+      "freshwater": false
+     },
+     "reference_id": 3739,
+     "kind": "species"
+    }
+   ],
+   "records": [
+    {
+     "id": 42411,
+     "name": "Sebastes caurinus",
+     "epithet": "caurinus",
+     "described_in": "Sebastes",
+     "infrasubspecific_rank": null,
+     "author": "Richardson [J.]",
+     "year": "1844",
+     "available": true,
+     "status": "Valid",
+     "status_detail": null,
+     "is_valid": true,
+     "current_name": "Sebastes caurinus",
+     "current_author": "Richardson 1844",
+     "current_status_text": "Valid as *Sebastes caurinus* Richardson 1844.",
+     "family": "Scorpaenidae",
+     "subfamily": "Sebastinae",
+     "habitat": {
+      "marine": true,
+      "brackish": false,
+      "freshwater": false
+     },
+     "reference_id": 3739,
+     "qualification": null,
+     "original_description": {
+      "reference_id": 3739,
+      "journal": "Ichthyology.--Part 1. The zoology of the voyage of H. M. S. Sulphur",
+      "volume": null,
+      "pages": "no p.",
+      "illustrations": "Pl. 41 (fig. 1)"
+     },
+     "current_genus": "Sebastes",
+     "current_species": "caurinus",
+     "status_history": "▌Valid as *Sebastes caurinus* Richardson 1844 -- (Eschmeyer & Herald 1983:136 [ref. 9277], Matarese et al. 1989:296 [ref. 26885], McAllister 1990:185 [ref. 14674], Orr et al. 2000:23 [ref. 24942], Musick et al. 2000:14 [ref. 24959], Snytko 2001:21 [ref. 26410], Love et al. 2002:144 [ref. 26216], Mecklenburg et al. 2002:366 [ref. 25968], Nelson et al. 2004:114 [ref. 27807], Love et al. 2005:75 [ref. 37547], Butler et al. 2012:124 [ref. 40735], Page et al. 2013:117 [ref. 32708], Pietsch & Orr 2015:30 [ref. 34694], Kells et al. 2016:130 [ref. 35888], Burton & Lea 2019:58 [ref. 37205], Love et al. 2021:107 [ref. 39279], Page et al. 2023:179 [ref. 40505], Fricke et al. 2024:575 [ref. 41622]).",
+     "status_history_list": [
+      {
+       "text": "Valid as *Sebastes caurinus* Richardson 1844 -- (Eschmeyer & Herald 1983:136 [ref. 9277], Matarese et al. 1989:296 [ref. 26885], McAllister 1990:185 [ref. 14674], Orr et al. 2000:23 [ref. 24942], Musick et al. 2000:14 [ref. 24959], Snytko 2001:21 [ref. 26410], Love et al. 2002:144 [ref. 26216], Mecklenburg et al. 2002:366 [ref. 25968], Nelson et al. 2004:114 [ref. 27807], Love et al. 2005:75 [ref. 37547], Butler et al. 2012:124 [ref. 40735], Page et al. 2013:117 [ref. 32708], Pietsch & Orr 2015:30 [ref. 34694], Kells et al. 2016:130 [ref. 35888], Burton & Lea 2019:58 [ref. 37205], Love et al. 2021:107 [ref. 39279], Page et al. 2023:179 [ref. 40505], Fricke et al. 2024:575 [ref. 41622]).",
+       "reference_ids": [
+        9277,
+        26885,
+        14674,
+        24942,
+        24959,
+        26410,
+        26216,
+        25968,
+        27807,
+        37547,
+        40735,
+        32708,
+        34694,
+        35888,
+        37205,
+        39279,
+        40505,
+        41622
+       ],
+       "parsed": true,
+       "status": "Valid",
+       "status_text": "Valid as",
+       "name": "Sebastes caurinus",
+       "author": "Richardson 1844",
+       "note": null,
+       "citations": [
+        {
+         "authority": "Eschmeyer & Herald 1983",
+         "page": "136",
+         "reference_id": 9277,
+         "note": null
+        },
+        {
+         "authority": "Matarese et al. 1989",
+         "page": "296",
+         "reference_id": 26885,
+         "note": null
+        },
+        {
+         "authority": "McAllister 1990",
+         "page": "185",
+         "reference_id": 14674,
+         "note": null
+        },
+        {
+         "authority": "Orr et al. 2000",
+         "page": "23",
+         "reference_id": 24942,
+         "note": null
+        },
+        {
+         "authority": "Musick et al. 2000",
+         "page": "14",
+         "reference_id": 24959,
+         "note": null
+        },
+        {
+         "authority": "Snytko 2001",
+         "page": "21",
+         "reference_id": 26410,
+         "note": null
+        },
+        {
+         "authority": "Love et al. 2002",
+         "page": "144",
+         "reference_id": 26216,
+         "note": null
+        },
+        {
+         "authority": "Mecklenburg et al. 2002",
+         "page": "366",
+         "reference_id": 25968,
+         "note": null
+        },
+        {
+         "authority": "Nelson et al. 2004",
+         "page": "114",
+         "reference_id": 27807,
+         "note": null
+        },
+        {
+         "authority": "Love et al. 2005",
+         "page": "75",
+         "reference_id": 37547,
+         "note": null
+        },
+        {
+         "authority": "Butler et al. 2012",
+         "page": "124",
+         "reference_id": 40735,
+         "note": null
+        },
+        {
+         "authority": "Page et al. 2013",
+         "page": "117",
+         "reference_id": 32708,
+         "note": null
+        },
+        {
+         "authority": "Pietsch & Orr 2015",
+         "page": "30",
+         "reference_id": 34694,
+         "note": null
+        },
+        {
+         "authority": "Kells et al. 2016",
+         "page": "130",
+         "reference_id": 35888,
+         "note": null
+        },
+        {
+         "authority": "Burton & Lea 2019",
+         "page": "58",
+         "reference_id": 37205,
+         "note": null
+        },
+        {
+         "authority": "Love et al. 2021",
+         "page": "107",
+         "reference_id": 39279,
+         "note": null
+        },
+        {
+         "authority": "Page et al. 2023",
+         "page": "179",
+         "reference_id": 40505,
+         "note": null
+        },
+        {
+         "authority": "Fricke et al. 2024",
+         "page": "575",
+         "reference_id": 41622,
+         "note": null
+        }
+       ]
+      }
+     ],
+     "comments": "Available from plate.  Text in Richardson 1845:77 [ref. 20574].",
+     "type_catalog": null,
+     "primary_type": {
+      "kind": "Holotype (unique)",
+      "specimens": "whereabouts unknown (dry)"
+     },
+     "other_types": null,
+     "type_locality": "Sitka, Alaska, U.S.A. [Russia at time of collection]",
+     "distribution": "North Pacific: western Gulf of Alaska (U.S.A.) south to Pacific coast of central Baja California (Mexico).",
+     "distribution_text": "North Pacific: western Gulf of Alaska (U.S.A.) south to Pacific coast of central Baja California (Mexico).",
+     "iucn": null,
+     "synonyms": [
+      {
+       "id": 42418,
+       "name": "Sebastichthys vexillaris",
+       "author": "Jordan [D. S.] & Gilbert [C. H.]",
+       "year": "1880",
+       "status_detail": null
+      },
+      {
+       "id": 53385,
+       "name": "Sebastodes littoris",
+       "author": "Hubbs [C. L.] & Schultz [L. P.]",
+       "year": "1933",
+       "status_detail": null
+      }
+     ]
+    },
+    {
+     "id": 42418,
+     "name": "Sebastichthys vexillaris",
+     "epithet": "vexillaris",
+     "described_in": "Sebastichthys",
+     "infrasubspecific_rank": null,
+     "author": "Jordan [D. S.] & Gilbert [C. H.]",
+     "year": "1880",
+     "available": true,
+     "status": "Synonym",
+     "status_detail": null,
+     "is_valid": false,
+     "current_name": "Sebastes caurinus",
+     "current_author": "Richardson 1844",
+     "current_status_text": "Synonym of *Sebastes caurinus* Richardson 1844.",
+     "family": "Scorpaenidae",
+     "subfamily": "Sebastinae",
+     "habitat": {
+      "marine": true,
+      "brackish": false,
+      "freshwater": false
+     },
+     "reference_id": 10598,
+     "qualification": null,
+     "original_description": {
+      "reference_id": 10598,
+      "journal": "Proceedings of the United States National Museum",
+      "volume": "v. 3 (no. 150)",
+      "pages": "292",
+      "illustrations": null
+     },
+     "current_genus": "Sebastes",
+     "current_species": "caurinus",
+     "status_history": "▌Valid as *Sebastes vexillaris* (Jordan & Gilbert 1880) -- (Shytko 2001:79 [ref. 26410]).  ▌Synonym of *Sebastes caurinus* Richardson 1844 -- (Love et al. 2002:146 [ref. 26216], Fricke et al. 2024:575 [ref. 41622]).",
+     "status_history_list": [
+      {
+       "text": "Valid as *Sebastes vexillaris* (Jordan & Gilbert 1880) -- (Shytko 2001:79 [ref. 26410]).",
+       "reference_ids": [
+        26410
+       ],
+       "parsed": true,
+       "status": "Valid",
+       "status_text": "Valid as",
+       "name": "Sebastes vexillaris",
+       "author": "(Jordan & Gilbert 1880)",
+       "note": null,
+       "citations": [
+        {
+         "authority": "Shytko 2001",
+         "page": "79",
+         "reference_id": 26410,
+         "note": null
+        }
+       ]
+      },
+      {
+       "text": "Synonym of *Sebastes caurinus* Richardson 1844 -- (Love et al. 2002:146 [ref. 26216], Fricke et al. 2024:575 [ref. 41622]).",
+       "reference_ids": [
+        26216,
+        41622
+       ],
+       "parsed": true,
+       "status": "Synonym",
+       "status_text": "Synonym of",
+       "name": "Sebastes caurinus",
+       "author": "Richardson 1844",
+       "note": null,
+       "citations": [
+        {
+         "authority": "Love et al. 2002",
+         "page": "146",
+         "reference_id": 26216,
+         "note": null
+        },
+        {
+         "authority": "Fricke et al. 2024",
+         "page": "575",
+         "reference_id": 41622,
+         "note": null
+        }
+       ]
+      }
+     ],
+     "comments": null,
+     "type_catalog": "Type catalog: Tortonese 1963:345 [ref. 10350], Blanc & Hureau 1968:24-25 [ref. 20738], Frøiland 1979:150 [ref. 21547], Paepke & Fricke 1992:275 [ref. 19946].",
+     "primary_type": {
+      "kind": null,
+      "specimens": null
+     },
+     "other_types": "Syntypes: (many) CAS (1, lostin 1906); MNHN A-3289 [ex USNM] (1); MSNG 8335 (1); RMNH 11641 (1); USNM 26946 (1), 26997 (1), 27087 (5); ZMB 11755 [ex USNM 26997] (1); ZMUB 1064 [ex USNM 26997] (1); ZMUC [ex USNM 26997] (?).",
+     "type_locality": "Coast of California, U.S.A.",
+     "distribution": null,
+     "distribution_text": null,
+     "iucn": null,
+     "synonyms": []
+    },
+    {
+     "id": 53385,
+     "name": "Sebastodes littoris",
+     "epithet": "littoris",
+     "described_in": "Sebastodes",
+     "infrasubspecific_rank": null,
+     "author": "Hubbs [C. L.] & Schultz [L. P.]",
+     "year": "1933",
+     "available": true,
+     "status": "Synonym",
+     "status_detail": null,
+     "is_valid": false,
+     "current_name": "Sebastes caurinus",
+     "current_author": "Richardson 1844",
+     "current_status_text": "Synonym of *Sebastes caurinus* Richardson 1844.",
+     "family": "Scorpaenidae",
+     "subfamily": "Sebastinae",
+     "habitat": {
+      "marine": true,
+      "brackish": false,
+      "freshwater": false
+     },
+     "reference_id": 2262,
+     "qualification": null,
+     "original_description": {
+      "reference_id": 2262,
+      "journal": "University of Washington Publications in Biology",
+      "volume": "v. 2 (no. 2)",
+      "pages": "31",
+      "illustrations": "Pl. 2 (fig. 3)"
+     },
+     "current_genus": "Sebastes",
+     "current_species": "caurinus",
+     "status_history": "▌Synonym of *Sebastes caurinus* Richardson 1844 -- (Love et al. 2002:146 [ref. 26216] as *litoris*).",
+     "status_history_list": [
+      {
+       "text": "Synonym of *Sebastes caurinus* Richardson 1844 -- (Love et al. 2002:146 [ref. 26216] as *litoris*).",
+       "reference_ids": [
+        26216
+       ],
+       "parsed": true,
+       "status": "Synonym",
+       "status_text": "Synonym of",
+       "name": "Sebastes caurinus",
+       "author": "Richardson 1844",
+       "note": null,
+       "citations": [
+        {
+         "authority": "Love et al. 2002",
+         "page": "146",
+         "reference_id": 26216,
+         "note": "as *litoris*"
+        }
+       ]
+      }
+     ],
+     "comments": "Appeared as *Sebastodes littoris* with hand corrections in reprints with a separate correction slip mailed out to change name to *litoris*, but the original spelling probably should stand.",
+     "type_catalog": null,
+     "primary_type": {
+      "kind": "Holotype",
+      "specimens": "UMMZ 92647"
+     },
+     "other_types": "Paratypes: UMMZ 92648 (1).",
+     "type_locality": "Presumably along the coast of Monterey County, south of Point Pinos, California, U.S.A.",
+     "distribution": null,
+     "distribution_text": null,
+     "iucn": null,
+     "synonyms": []
+    }
+   ]
+  },
+  {
+   "input": "Notarealname fishus",
+   "matches": [],
+   "records": []
+  }
+ ]
+}
