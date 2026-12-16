@@ -93,7 +93,6 @@ document.addEventListener('DOMContentLoaded', function () {
         console.log('- ColAPI:', typeof ColAPI !== 'undefined' ? 'Available' : 'Missing');
         console.log('- EBirdAPI:', typeof EBirdAPI !== 'undefined' ? 'Available' : 'Missing');
         console.log('- EolAPI:', typeof EolAPI !== 'undefined' ? 'Available' : 'Missing');
-        console.log('- EschmeyerAPI:', typeof EschmeyerAPI !== 'undefined' ? 'Available' : 'Missing');
         console.log('- GbifAPI:', typeof GbifAPI !== 'undefined' ? 'Available' : 'Missing');
         console.log('- IucnAPI:', typeof IucnAPI !== 'undefined' ? 'Available' : 'Missing');
         console.log('- NcbiAPI:', typeof NcbiAPI !== 'undefined' ? 'Available' : 'Missing');
@@ -120,9 +119,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         if (typeof EolAPI !== 'undefined' && typeof window.eolAPI === 'undefined') {
             window.eolAPI = new EolAPI();
-        }
-        if (typeof EschmeyerAPI !== 'undefined' && typeof window.eschmeyerAPI === 'undefined') {
-            window.eschmeyerAPI = new EschmeyerAPI();
         }
         if (typeof GbifAPI !== 'undefined' && typeof window.gbifAPI === 'undefined') {
             window.gbifAPI = new GbifAPI();

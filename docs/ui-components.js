@@ -167,7 +167,7 @@ var CardTooltips = {
     'col': 'Global taxonomic checklist from Catalogue of Life. Returns taxonomy, authorship, status, synonyms, environments, and extinction status.',
     'ebird': 'Bird observation data from Cornell Lab of Ornithology. Returns taxonomy and common names from the eBird database.',
     // 'eol': 'General species information from Encyclopedia of Life. Returns scientific names, common names, and media (images, videos).',
-    'eschmeyer': 'Fish taxonomy from Eschmeyer\'s Catalog of Fishes. Returns taxonomy, status, accepted names, families, and synonyms for fish species.',
+    'eschmeyer': 'Fish taxonomy from Eschmeyer\'s Catalog of Fishes. Not queried from this page: the catalog is read through the ECoF Data API, which needs a personal key, so use the Python version of dataFishing (--eschmeyer).',
     'gbif': 'Global occurrence records from GBIF. Returns taxonomy, basionyms, vernacular names, occurrence counts, distributions, and species descriptions.',
     'iucn': 'Conservation assessment data from the IUCN Red List. Returns conservation status, population trend, threats, habitats, conservation actions, country occurrence, and detailed documentation.',
     'ncbi': 'Molecular and genomic data from NCBI. Returns taxonomy, mitochondrial/nuclear genomes, transcriptomes, SNPs, and gene sequences (COI, Cytb, 16S, 12S, matK, rbcL, etc.).',
